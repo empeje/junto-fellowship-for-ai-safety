@@ -1,4 +1,4 @@
-# Ben's Fellowship
+# Junto Fellowship for AI Safety
 
 Static landing page for a three-month fellowship. Placeholder content; the interest form is not connected yet.
 
