@@ -25,7 +25,7 @@ CSS = """
 :root { --paper:#f4ecd8; --ink:#231f1a; --muted:#6a5f52; --accent:#6e2a1a; --rule:#c9b99a; --card:#faf5e6; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
+body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.65; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 main.wrap { padding-top: 48px; }
 header { padding: 20px 0 14px; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); text-align: center; }
@@ -37,7 +37,7 @@ header .brand { font-weight: bold; letter-spacing: 0.04em; color: var(--ink); te
 .site-nav a:hover { color: var(--accent); }
 .cover { padding: 56px 0 24px; }
 .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
-h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
+h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
 h2 { font-size: 1.55rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; margin: 40px 0 14px; color: var(--accent); }
 h3 { font-size: 1.15rem; font-weight: bold; margin: 28px 0 10px; }
 h4 { font-size: 1rem; margin: 22px 0 8px; }
