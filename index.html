@@ -37,10 +37,14 @@
     .site-nav a { color: var(--muted); text-decoration: none; }
     .site-nav a:hover { color: var(--accent); }
     .press { display: block; width: 180px; height: auto; margin: 0 0 12px; }
-    .press .platen { transform-box: fill-box; animation: impress 1.6s ease-in-out 0.2s both; }
-    .press .sheet { opacity: 0; animation: printed 0.4s ease-out 1.1s forwards; }
-    @keyframes impress { 0% { transform: translateY(-40px); } 45% { transform: translateY(0); } 70% { transform: translateY(0); } 100% { transform: translateY(-40px); } }
+    .press .platen { transform-box: fill-box; }
+    .press .sheet { opacity: 0; }
+    .press.go .platen { animation: impress 0.5s ease-in-out 0.9s both; }
+    .press.go .sheet { animation: printed 0.3s ease-out 1.25s forwards; }
+    @keyframes impress { 0% { transform: translateY(0); } 40% { transform: translateY(7px); } 100% { transform: translateY(0); } }
     @keyframes printed { to { opacity: 1; } }
+    .sound-toggle { font: inherit; font-size: 13px; letter-spacing: 0.06em; background: none; border: 0; color: var(--muted); padding: 4px 0; margin: 12px 0 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .sound-toggle:hover { color: var(--accent); }
     .ink-letter { display: inline-block; opacity: 0; transform-origin: 50% 80%; animation: strike 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
     @keyframes strike {
       0%   { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(1.35); filter: blur(2.5px); text-shadow: none; }
@@ -48,7 +52,7 @@
       100% { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(1); filter: blur(0); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 -0.5px 0 rgba(35, 31, 26, 0.3); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .press .platen, .press .sheet, .ink-letter { animation: none; opacity: 1; }
+      .press.go .platen, .press.go .sheet, .ink-letter { animation: none; opacity: 1; }
     }
     .hero { padding: 72px 0 48px; }
     .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
@@ -124,7 +128,7 @@
 
   <main>
     <div class="hero wrap" id="about">
-      <svg class="press" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
+      <svg class="press go" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
         <g fill="none" stroke="#231f1a" stroke-width="2" stroke-linejoin="round">
           <rect x="30" y="112" width="160" height="14"/>
           <path d="M40 112 V70 M180 112 V70"/>
@@ -137,6 +141,7 @@
       </svg>
       <span class="stamp">Coming soon</span>
       <p class="eyebrow">A three-month fellowship</p>
+      <button class="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
       <h1>A three-month fellowship for builders working on AI safety.</h1>
       <p class="lede">
         A weekly Junto, modeled on Benjamin Franklin's: a small group of builders who meet every week,
@@ -202,31 +207,80 @@
   </footer>
 
 <script>
-  // Letterpress: strike the headline in one letter at a time.
+  // Letterpress headline with an optional typewriter sound.
+  // Sound needs a click first (browser autoplay rules), so it is off by default.
   (function () {
     var h = document.querySelector('.hero h1');
-    if (!h || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var press = document.querySelector('.press');
+    var btn = document.querySelector('.sound-toggle');
+    if (!h) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var text = h.textContent;
     h.setAttribute('aria-label', text);
-    h.textContent = '';
-    var i = 0;
-    text.split(' ').forEach(function (word, wi, words) {
-      var w = document.createElement('span');
-      w.style.whiteSpace = 'nowrap';
-      w.setAttribute('aria-hidden', 'true');
-      word.split('').forEach(function (ch) {
-        var span = document.createElement('span');
-        span.className = 'ink-letter';
-        span.style.setProperty('--tilt', (Math.random() * 3 - 1.5).toFixed(2) + 'deg');
-        span.style.animationDelay = (1.0 + i * 0.06) + 's';
-        span.textContent = ch;
-        w.appendChild(span);
-        i++;
+    var audio = null;
+    var soundOn = false;
+
+    function click(when) {
+      if (!audio) return;
+      var len = Math.floor(audio.sampleRate * 0.025);
+      var buf = audio.createBuffer(1, len, audio.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var k = 0; k < len; k++) data[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 6);
+      var src = audio.createBufferSource();
+      var gain = audio.createGain();
+      gain.gain.value = 0.18;
+      src.buffer = buf;
+      src.playbackRate.value = 0.9 + Math.random() * 0.3;
+      src.connect(gain).connect(audio.destination);
+      src.start(audio.currentTime + when);
+    }
+
+    function strike(base, withSound) {
+      h.textContent = '';
+      var i = 0;
+      text.split(' ').forEach(function (word, wi, words) {
+        var w = document.createElement('span');
+        w.style.whiteSpace = 'nowrap';
+        w.setAttribute('aria-hidden', 'true');
+        word.split('').forEach(function (ch) {
+          var span = document.createElement('span');
+          span.className = 'ink-letter';
+          span.style.setProperty('--tilt', (Math.random() * 3 - 1.5).toFixed(2) + 'deg');
+          var t = base + i * 0.06;
+          span.style.animationDelay = t + 's';
+          span.textContent = ch;
+          w.appendChild(span);
+          if (withSound) click(t);
+          i++;
+        });
+        h.appendChild(w);
+        if (wi < words.length - 1) h.appendChild(document.createTextNode(' '));
       });
-      h.appendChild(w);
-      i++;
-      if (wi < words.length - 1) h.appendChild(document.createTextNode(' '));
-    });
+    }
+
+    function pressAgain() {
+      if (!press) return;
+      press.classList.remove('go');
+      void press.getBoundingClientRect();
+      press.classList.add('go');
+    }
+
+    if (reduce) { h.textContent = text; return; }
+    strike(1.0, false);
+
+    if (btn) {
+      btn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        btn.textContent = soundOn ? 'Sound: on' : 'Sound: off';
+        btn.setAttribute('aria-pressed', String(soundOn));
+        if (soundOn) {
+          if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+          audio.resume();
+          pressAgain();
+          strike(0.9, true);
+        }
+      });
+    }
   })();
 </script>
 </body>
