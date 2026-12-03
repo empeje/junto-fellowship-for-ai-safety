@@ -29,13 +29,12 @@ body { font-family: Georgia, "Times New Roman", serif; background: var(--paper);
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 main.wrap { padding-top: 48px; }
 header { padding: 20px 0 14px; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); text-align: center; }
-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 8px 16px; }
-header .ornament { color: var(--accent); font-size: 20px; line-height: 1; width: 100%; }
-header a { color: var(--ink); text-decoration: none; }
-header .brand { font-weight: bold; letter-spacing: 0.04em; }
-header nav { font-size: 15px; }
-header nav a { margin-left: 18px; color: var(--muted); }
-header nav a:hover { color: var(--accent); }
+header .wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+header .ornament { color: var(--accent); font-size: 20px; line-height: 1; }
+header .brand { font-weight: bold; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 15px; margin-top: 8px; }
+.site-nav a { color: var(--muted); text-decoration: none; }
+.site-nav a:hover { color: var(--accent); }
 .cover { padding: 56px 0 24px; }
 .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
 h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
@@ -67,10 +66,14 @@ HEADER = """<header>
   <div class="wrap">
     <span class="ornament" aria-hidden="true">&#10086;</span>
     <a class="brand" href="{site_root}">Junto Fellowship for AI Safety</a>
-    <nav>
-      <a href="{site_root}#interest">Express interest</a>
-      <a href="{handbook_root}">Handbook</a>
-    </nav>
+      <nav class="site-nav" aria-label="Site">
+        <a href="{site_root}#about">About</a>
+        <a href="{site_root}#how">How it works</a>
+        <a href="{site_root}#format">Format</a>
+        <a href="{site_root}handbook/">Handbook</a>
+        <a href="{site_root}handbook/10-offer-and-ask.html">Offer and Ask</a>
+        <a href="{site_root}#interest">Apply</a>
+      </nav>
   </div>
 </header>"""
 
@@ -96,7 +99,7 @@ def page(title: str, body: str, *, depth: int) -> str:
   <style>{CSS}</style>
 </head>
 <body>
-{HEADER.format(site_root=site_root, handbook_root=handbook_root)}
+{HEADER.format(site_root=site_root)}
 <main class="wrap">
 {body}
 </main>
