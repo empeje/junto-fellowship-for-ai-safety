@@ -56,7 +56,7 @@
     }
     .cta:hover { background: var(--accent); }
     .cta:active { transform: translateY(1px); }
-    .stamp { display: inline-block; border: 2px solid var(--accent); color: var(--accent); padding: 4px 12px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-2deg); margin: 0 0 18px; }
+    .stamp { display: inline-block; border: 2px solid var(--accent); color: var(--accent); padding: 2px 9px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-2deg); margin: 0 12px 0 0; vertical-align: 1px; }
 
     section { position: relative; padding: 40px 0; border-top: 1px solid var(--rule); }
     section::before { content: "\2767"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--accent); padding: 0 12px; font-size: 18px; line-height: 1; }
@@ -118,8 +118,7 @@
 
   <main>
     <div class="hero wrap" id="about">
-      <span class="stamp">Coming soon</span>
-      <p class="eyebrow">A three-month fellowship</p>
+      <p class="eyebrow"><span class="stamp">Coming soon</span>A three-month fellowship</p>
       <h1>A three-month fellowship for builders working on AI safety.</h1>
       <p class="lede">
         A weekly Junto, modeled on Benjamin Franklin's: a small group of builders who meet every week,
@@ -198,6 +197,9 @@
     var AC = window.AudioContext || window.webkitAudioContext;
     var audio = AC ? new AC() : null;
 
+    // The strike animation reaches its impact (55%) about 0.23s after each letter starts.
+    var IMPACT = 0.42 * 0.55;
+
     function click(when) {
       var len = Math.floor(audio.sampleRate * 0.025);
       var buf = audio.createBuffer(1, len, audio.sampleRate);
@@ -227,7 +229,7 @@
           span.style.animationDelay = t + 's';
           span.textContent = ch;
           w.appendChild(span);
-          if (withSound && audio) click(t);
+          if (withSound && audio) click(t + IMPACT);
           i++;
         });
         h.appendChild(w);
