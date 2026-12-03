@@ -22,6 +22,10 @@ SRC = ROOT / "handbook" / "book"
 OUT = ROOT / "handbook"
 COMICS = OUT / "comics"
 
+REPO = "https://github.com/empeje/junto-fellowship-for-ai-safety"
+ISSUES = f"{REPO}/issues"
+NEW_ISSUE = f"{REPO}/issues/new?template=handbook-feedback.yml&labels=handbook"
+
 CSS = """
 :root { --paper:#f4ecd8; --ink:#231f1a; --muted:#6a5f52; --accent:#6e2a1a; --rule:#c9b99a; --card:#faf5e6; }
 * { box-sizing: border-box; }
@@ -60,6 +64,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .pager a { text-decoration: none; }
 .comic { margin: 0 0 32px; }
+.improve { margin: 40px 0 0; padding: 16px 18px; border: 1px dashed var(--rule); border-radius: 4px; background: var(--card); font-size: 15px; color: var(--muted); }
+.improve a { font-weight: bold; }
 .comic img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper); }
 footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
 @media (max-width: 600px) { header nav { font-size: 14px; } }
@@ -157,7 +163,15 @@ def build_chapter_pages(chapters: list[dict]) -> None:
             pager_parts.append('<span></span>')
         pager = '<div class="pager">' + "".join(f"<span>{p}</span>" for p in pager_parts) + "</div>"
 
-        doc = page(ch["title"], body_html + pager, depth=0)
+        from urllib.parse import quote
+        prefill = quote(f"[Handbook: {ch['title']}] ")
+        feedback = (
+            '<aside class="improve">'
+            f'<p>Improve this chapter. <a href="{NEW_ISSUE}&amp;title={prefill}">Suggest a change</a> '
+            f'or <a href="{ISSUES}?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p>'
+            '</aside>'
+        )
+        doc = page(ch["title"], body_html + feedback + pager, depth=0)
         (OUT / f"{ch['slug']}.html").write_text(doc, encoding="utf-8")
 
 
@@ -171,6 +185,10 @@ def build_index(chapters: list[dict]) -> None:
   <h1>Junto Fellowship for AI Safety</h1>
   <p class="status">A working draft. Anyone can read it and suggest changes. Items marked <em>To be decided</em> are not final.</p>
 </div>
+
+<aside class="improve">
+  <p>This handbook is open to change. <a href="{NEW_ISSUE}">Suggest a correction or a source</a>, or <a href="{ISSUES}?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p>
+</aside>
 
 <nav class="toc" aria-label="Contents">
   <h2>Contents</h2>

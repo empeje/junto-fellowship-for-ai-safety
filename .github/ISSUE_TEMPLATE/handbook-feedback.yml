@@ -1,0 +1,45 @@
+name: Handbook feedback
+description: Suggest a correction, a source, an experience, or a question about the handbook.
+title: "[Handbook] "
+labels: ["handbook"]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      description: Which chapter or section does this concern? (for example "08 The Three-Month Plan")
+      placeholder: "08 The Three-Month Plan"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of feedback
+      options:
+        - Correction (something is wrong)
+        - Missing source or evidence
+        - Experience from a past participant or similar program
+        - Unclear wording
+        - Question for the first cohort
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggestion
+      description: What should change, or what is the question? Quote the passage if it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources (optional)
+      description: Links or references that support the suggestion.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before submitting
+      options:
+        - label: I have not included personal details about anyone else.
+          required: true
