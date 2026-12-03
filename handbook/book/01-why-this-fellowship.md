@@ -1,5 +1,11 @@
 # Why This Fellowship Exists
 
+## Why not another fellowship
+
+Adding another fellowship to a crowded pipeline does not solve the bottleneck. It adds one more selective door, and the people who do not get through are left where they started.
+
+So this program is built as a foundation, not a gate. The goal is to make it easy to match people with each other inside a Junto: onboarding hundreds or thousands of people in one batch, then matching each person to a suitable group. The first cohort tests the format, the matching rules, and the support system, so that the next steps can use technology, experience, and experiments to run at a larger scale.
+
 ## The problem in plain terms
 
 Many people want to work on AI safety. They read the material, they follow the debates, and they have a sense that the field matters. Yet a large share of them never find a route into serious work. This is not because they lack ability. It is because the routes that exist are narrow, crowded, and hard to see from the outside.
