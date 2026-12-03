@@ -1,6 +1,6 @@
-# Junto Fellowship
+# Ben's Fellowship
 
-Static landing page for a three-month, Junto-style fellowship. Placeholder content; the interest form is not connected yet.
+Static landing page for a three-month fellowship. Placeholder content; the interest form is not connected yet.
 
 ## Run locally
 
