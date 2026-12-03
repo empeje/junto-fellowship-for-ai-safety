@@ -98,6 +98,7 @@ def page(title: str, body: str, *, depth: int) -> str:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="{site_root}favicon.svg" type="image/svg+xml" />
   <title>{html.escape(title)} · Junto Fellowship for AI Safety</title>
   <style>{CSS}</style>
 </head>
