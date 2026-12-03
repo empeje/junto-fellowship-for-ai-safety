@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-label="Roles and facilitation" width="100%"><rect width="900" height="240" fill="#faf5e6"/><g transform="translate(0 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<rect x="70" y="124" width="160" height="6" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/><path d="M78 130 V168 M222 130 V168" stroke="#231f1a" stroke-width="2"/>
+<path d="M136 94 L164 94 L167 120 L133 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M142 120 L141 168 M158 120 L159 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="150" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M134 70 Q150 52 166 70 L161 68 Q150 60 139 68 Z" fill="#231f1a" stroke="#231f1a" stroke-width="1"/>
+<path d="M136 98 L124 72 M164 98 L172 80" stroke="#231f1a" stroke-width="2"/>
+<rect x="110" y="30" width="107" height="26" rx="4" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M124 56 L118 66 L134 56" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><text x="163.5" y="47" text-anchor="middle" font-size="11" fill="#231f1a" font-family="Georgia, serif">Let us begin.</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">One member facilitates each week.</text></g><g transform="translate(300 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<circle cx="60" cy="90" r="18" fill="#faf5e6" stroke="#231f1a" stroke-width="2"/><path d="M60 90 L60 77 M60 90 L71 94" stroke="#231f1a" stroke-width="2"/>
+<rect x="110" y="124" width="150" height="6" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/><path d="M118 130 V168 M252 130 V168" stroke="#231f1a" stroke-width="2"/>
+<path d="M176 94 L204 94 L207 120 L173 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M182 120 L181 168 M198 120 L199 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="190" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M177 78 Q190 54 203 78" fill="none" stroke="#231f1a" stroke-width="3"/>
+<path d="M176 98 L168 128 M204 98 L212 128" stroke="#231f1a" stroke-width="2"/><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">A timekeeper keeps the session</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">honest.</text></g><g transform="translate(600 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<rect x="60" y="124" width="170" height="6" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/><path d="M68 130 V168 M222 130 V168" stroke="#231f1a" stroke-width="2"/>
+<path d="M76 94 L104 94 L107 120 L73 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M76 98 L104 98 L102 128 L78 128 Z" fill="none" stroke="#231f1a" stroke-width="1" />
+<path d="M82 120 L81 168 M98 120 L99 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="90" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M80 74 Q90 64 100 74" fill="#231f1a"/>
+<path d="M76 98 L68 128 M104 98 L112 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M186 94 L214 94 L217 120 L183 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M192 120 L191 168 M208 120 L209 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="200" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M184 70 Q200 52 216 70 L211 68 Q200 60 189 68 Z" fill="#231f1a" stroke="#231f1a" stroke-width="1"/>
+<path d="M186 98 L178 128 M214 98 L222 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M150 130 L180 90 Q184 84 188 90 Q180 100 158 134 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M150 130 L144 138" stroke="#231f1a" stroke-width="1.4"/><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">A scribe writes down every</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">commitment.</text></g></svg>

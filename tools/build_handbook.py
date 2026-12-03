@@ -20,6 +20,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "handbook" / "book"
 OUT = ROOT / "handbook"
+COMICS = OUT / "comics"
 
 CSS = """
 :root { --paper:#f4ecd8; --ink:#231f1a; --muted:#6a5f52; --accent:#6e2a1a; --rule:#c9b99a; --card:#faf5e6; }
@@ -58,6 +59,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .pager a { text-decoration: none; }
+.comic { margin: 0 0 32px; }
+.comic img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper); }
 footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
 @media (max-width: 600px) { header nav { font-size: 14px; } }
 """
@@ -131,6 +134,14 @@ def render(text: str) -> str:
 def build_chapter_pages(chapters: list[dict]) -> None:
     for i, ch in enumerate(chapters):
         body_html = render(ch["text"])
+        comic = COMICS / f"{ch['slug']}.svg"
+        if comic.exists():
+            # Insert the strip directly after the chapter's H1.
+            figure = (
+                f'<figure class="comic"><img src="comics/{ch["slug"]}.svg" '
+                f'alt="Three-panel engraved comic strip for this chapter" loading="lazy"></figure>'
+            )
+            body_html = body_html.replace("</h1>", "</h1>\n" + figure, 1)
         prev_ch = chapters[i - 1] if i > 0 else None
         next_ch = chapters[i + 1] if i + 1 < len(chapters) else None
 
