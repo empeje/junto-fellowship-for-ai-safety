@@ -63,6 +63,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .pager a { text-decoration: none; }
+.comments { padding-top: 32px; }
+.comments .note { font-size: 14px; color: var(--muted); }
 .comic { margin: 0 0 32px; }
 .improve { margin: 40px 0 0; padding: 16px 18px; border: 1px dashed var(--rule); border-radius: 4px; background: var(--card); font-size: 15px; color: var(--muted); }
 .improve a { font-weight: bold; }
@@ -91,6 +93,27 @@ FOOTER = """<footer>
 </footer>"""
 
 
+COMMENTS = """<section class="wrap comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <p class="note">Discuss this page with GitHub. You need a GitHub account to comment.</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="empeje/junto-fellowship-for-ai-safety"
+          data-repo-id="R_kgDOWGAKfw"
+          data-category="General"
+          data-category-id="DIC_kwDOWGAKf84DMmns"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="light"
+          data-lang="en"
+          crossorigin="anonymous"
+          async></script>
+</section>
+"""
+
+
 def page(title: str, body: str, *, depth: int) -> str:
     """Wrap rendered body HTML in the shared page shell.
 
@@ -113,6 +136,7 @@ def page(title: str, body: str, *, depth: int) -> str:
 <main class="wrap">
 {body}
 </main>
+{COMMENTS}
 {FOOTER}
 </body>
 </html>

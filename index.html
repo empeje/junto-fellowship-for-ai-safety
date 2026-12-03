@@ -62,6 +62,8 @@
     section { position: relative; padding: 40px 0; border-top: 1px solid var(--rule); }
     section::before { content: "\2767"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--accent); padding: 0 12px; font-size: 18px; line-height: 1; }
     section.wrap { padding-top: 44px; padding-bottom: 44px; }
+.comments { padding-top: 32px; }
+.comments .note { font-size: 14px; color: var(--muted); }
     h2 { font-size: 1.55rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; margin: 0 0 16px; color: var(--accent); }
     p { margin: 0 0 16px; }
 
@@ -173,6 +175,25 @@
       </form>
     </section>
   </main>
+
+<section class="wrap comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <p class="note">Discuss this page with GitHub. You need a GitHub account to comment.</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="empeje/junto-fellowship-for-ai-safety"
+          data-repo-id="R_kgDOWGAKfw"
+          data-category="General"
+          data-category-id="DIC_kwDOWGAKf84DMmns"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="light"
+          data-lang="en"
+          crossorigin="anonymous"
+          async></script>
+</section>
 
   <footer>
     <div class="wrap">
