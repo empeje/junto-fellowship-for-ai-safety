@@ -18,7 +18,9 @@
     html, body { margin: 0; padding: 0; }
     body {
       font-family: Georgia, "Times New Roman", serif;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(110, 42, 26, 0.045) 0.6px, transparent 0.7px);
+      background-size: 5px 5px;
       color: var(--ink);
       line-height: 1.65;
     }
@@ -35,14 +37,18 @@
     .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
     h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 20px; font-weight: normal; }
     .lede { font-size: 1.2rem; color: var(--muted); max-width: 40em; margin: 0 0 32px; }
+    .lede::first-letter { float: left; font-size: 3.4em; line-height: 0.85; padding: 6px 10px 0 0; color: var(--accent); }
 
     .cta {
       display: inline-block; padding: 12px 22px; background: var(--ink); color: var(--paper);
       text-decoration: none; border-radius: 4px; font-size: 16px;
     }
     .cta:hover { background: var(--accent); }
+    .cta:active { transform: translateY(1px); }
+    .stamp { display: inline-block; border: 2px solid var(--accent); color: var(--accent); padding: 4px 12px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; transform: rotate(-2deg); margin: 0 0 18px; }
 
-    section { padding: 40px 0; border-top: 1px solid var(--rule); }
+    section { position: relative; padding: 40px 0; border-top: 1px solid var(--rule); }
+    section::before { content: "\2767"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--accent); padding: 0 12px; font-size: 18px; line-height: 1; }
     section.wrap { padding-top: 44px; padding-bottom: 44px; }
     h2 { font-size: 1.55rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; margin: 0 0 16px; color: var(--accent); }
     p { margin: 0 0 16px; }
@@ -101,7 +107,8 @@
 
   <main>
     <div class="hero wrap" id="about">
-      <p class="eyebrow">Coming soon &middot; A three-month fellowship</p>
+      <span class="stamp">Coming soon</span>
+      <p class="eyebrow">A three-month fellowship</p>
       <h1>A three-month fellowship for builders working on AI safety.</h1>
       <p class="lede">
         A weekly Junto, modeled on Benjamin Franklin's: a small group of builders who meet every week,
@@ -115,10 +122,10 @@
     <section class="wrap" id="how">
       <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>1. Shape your plan</strong>Arrive with a concrete, measurable project you can finish in three months.</li>
-        <li><strong>2. Meet weekly</strong>Each session, you share progress, get critique, and commit to the next step.</li>
-        <li><strong>3. Support each other</strong>Members introduce one another, co-apply for grants, and share opportunities.</li>
-        <li><strong>4. Ship and reflect</strong>Finish with a real output, and a clearer view of what you want to do next.</li>
+        <li><strong>I. Shape your plan</strong>Arrive with a concrete, measurable project you can finish in three months.</li>
+        <li><strong>II. Meet weekly</strong>Each session, you share progress, get critique, and commit to the next step.</li>
+        <li><strong>III. Support each other</strong>Members introduce one another, co-apply for grants, and share opportunities.</li>
+        <li><strong>IV. Ship and reflect</strong>Finish with a real output, and a clearer view of what you want to do next.</li>
       </ol>
     </section>
 
