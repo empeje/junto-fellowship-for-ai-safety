@@ -36,13 +36,6 @@
     .site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 15px; margin-top: 8px; }
     .site-nav a { color: var(--muted); text-decoration: none; }
     .site-nav a:hover { color: var(--accent); }
-    .press { display: block; width: 180px; height: auto; margin: 0 0 12px; }
-    .press .platen { transform-box: fill-box; }
-    .press .sheet { opacity: 0; }
-    .press.go .platen { animation: impress 0.5s ease-in-out 0.9s both; }
-    .press.go .sheet { animation: printed 0.3s ease-out 1.25s forwards; }
-    @keyframes impress { 0% { transform: translateY(0); } 40% { transform: translateY(7px); } 100% { transform: translateY(0); } }
-    @keyframes printed { to { opacity: 1; } }
     .ink-letter { display: inline-block; opacity: 0; transform-origin: 50% 80%; animation: strike 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
     @keyframes strike {
       0%   { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(1.35); filter: blur(2.5px); text-shadow: none; }
@@ -50,8 +43,7 @@
       100% { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(1); filter: blur(0); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6), 0 -0.5px 0 rgba(35, 31, 26, 0.3); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .press.go .platen, .press.go .sheet, .ink-letter { animation: none; opacity: 1; }
-    }
+      }
     .hero { padding: 72px 0 48px; }
     .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
     h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 20px; font-weight: normal; }
@@ -126,17 +118,6 @@
 
   <main>
     <div class="hero wrap" id="about">
-      <svg class="press go" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="#231f1a" stroke-width="2" stroke-linejoin="round">
-          <rect x="30" y="112" width="160" height="14"/>
-          <path d="M40 112 V70 M180 112 V70"/>
-          <path d="M40 70 H180"/>
-          <path d="M152 70 V28 M152 28 H190 M190 28 V44" />
-          <path d="M60 126 V138 M160 126 V138"/>
-        </g>
-        <rect class="platen" x="58" y="70" width="104" height="12" fill="#6e2a1a"/>
-        <rect class="sheet" x="62" y="104" width="96" height="8" fill="#faf5e6" stroke="#231f1a" stroke-width="1"/>
-      </svg>
       <span class="stamp">Coming soon</span>
       <p class="eyebrow">A three-month fellowship</p>
       <h1>A three-month fellowship for builders working on AI safety.</h1>
@@ -210,7 +191,6 @@
   // click, tap or key press.
   (function () {
     var h = document.querySelector('.hero h1');
-    var press = document.querySelector('.press');
     if (!h) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var text = h.textContent;
@@ -255,16 +235,8 @@
       });
     }
 
-    function pressAgain() {
-      if (!press) return;
-      press.classList.remove('go');
-      void press.getBoundingClientRect();
-      press.classList.add('go');
-    }
-
     function playWithSound(base) {
       if (audio && audio.state === 'suspended') audio.resume();
-      pressAgain();
       strike(base, true);
     }
 
