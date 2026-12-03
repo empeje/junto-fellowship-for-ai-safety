@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practices We Learn From · Junto Fellowship for AI Safety</title>
+  <style>
+:root { --paper:#f6f1e7; --ink:#1d1b18; --muted:#6b645a; --accent:#8a3b12; --rule:#d8cdb8; --card:#fffdf8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+header a { color: var(--ink); text-decoration: none; }
+header .brand { font-weight: bold; letter-spacing: 0.04em; }
+header nav { float: right; font-size: 15px; }
+header nav a { margin-left: 18px; color: var(--muted); }
+header nav a:hover { color: var(--accent); }
+.cover { padding: 56px 0 24px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
+h2 { font-size: 1.55rem; font-weight: normal; margin: 40px 0 14px; color: var(--ink); }
+h3 { font-size: 1.15rem; font-weight: bold; margin: 28px 0 10px; }
+h4 { font-size: 1rem; margin: 22px 0 8px; }
+p { margin: 0 0 16px; }
+ul, ol { margin: 0 0 16px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+blockquote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--rule); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--accent); font-weight: bold; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+.toc ol { columns: 1; }
+.toc li { margin-bottom: 8px; }
+.status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.pager a { text-decoration: none; }
+footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { header nav { float: none; margin-top: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Junto Fellowship for AI Safety</a>
+    <nav>
+      <a href="../#interest">Express interest</a>
+      <a href="./">Handbook</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<h1>Practices We Learn From</h1>
+<h2>Why look at existing programs</h2>
+<p>This fellowship is not the first program to try to build a community of people around a shared, demanding goal. Several existing programs resemble it in part. Some are in AI safety, some are in other fields, and some are older community practices that have been tested for decades. This chapter describes the ones we have learned from, what each does well, and what gap each leaves. The gaps are the reason this fellowship exists.</p>
+<p>Where a fact has been verified against the program's own pages, we say so. Where a description comes from general knowledge and has not been checked for this handbook, we mark it as needing verification.</p>
+<h2>Kernel</h2>
+<p>Kernel began in 2020 as a blockchain fellowship. It was started out of Gitcoin, and its first cohort ran for eight weeks. That first cohort, called Genesis Block, offered scholarships for women and underrepresented candidates, funded by Gitcoin and ConsenSys.</p>
+<p>The second block, in 2021, accepted up to 300 fellows. It charged a fee. According to the program's description at the time, the fee was meant to signal commitment rather than to act as a barrier. Later, Kernel ran an eight-week program about three times a year. It described itself as a cohort-based learning institution that had been spun out of Gitcoin.</p>
+<p>Kernel also used the Junto name and ran events it called Juntos. This makes it a close precedent for this fellowship, and we have learned a good deal from its structure.</p>
+<p><strong>Structure.</strong> Cohorts of fixed length, a set start and end date, a defined curriculum, and a peer community that continues around the cohort.</p>
+<p><strong>What it does well.</strong> It proves that a cohort model can run repeatedly and build a peer community. Its fee shows one way to signal commitment without making the program a barrier. Its scholarships show how to widen access.</p>
+<p><strong>The gap it leaves.</strong> Kernel's focus was blockchain and Web3, not AI safety. Its community was built for that field, and the subject matter did not include the specific questions of AI risk. The lesson we take is about the cohort structure, not the subject.</p>
+<h2>Apart Research</h2>
+<p>Apart Research is an AI safety organization. It runs weekend research sprints and hackathons. According to its own pages, it has engaged over 6,000 participants across 55 events in more than 200 locations.</p>
+<p>Its pipeline has three stages. A Sprint is a short hackathon. A Studio is a further step for participants who want to keep working. The Apart Lab is a research fellowship. Apart's pages also report outcomes, including a figure of 22 peer-reviewed papers. These are self-reported, and we have not independently verified them. Please treat them as the organization's own claims.</p>
+<p><strong>Structure.</strong> Weekend sprints of a few days, followed by optional further stages, with selection at each step based on the quality of the work produced.</p>
+<p><strong>What it does well.</strong> It reaches a wide audience, lowers the cost of trying AI safety research, and gives people a concrete output in a short time. Its stage model gives a path from a first event to a research role.</p>
+<p><strong>The gap it leaves.</strong> Sprints are short and output-focused. Selection is by quality, which is reasonable for a research pipeline but leaves many people behind. Participants who are not selected have little ongoing support. There is no regular group that continues to meet, to help them think about their path, or to work on their own projects between events. This fellowship addresses that gap by making the ongoing group the main unit of the program.</p>
+<h2>BlueDot Impact</h2>
+<p>BlueDot Impact offers AI safety courses and career programs. One of its programs is the Rapid Grants, which fund AI safety work.</p>
+<p>The official page lists a maximum of $20,000. Third-party listings still cite $10,000, so you should check the current cap on the official page before relying on either figure. The application takes about fifteen minutes. After a grant is awarded, the recipient is asked for a short impact update, not a formal report. A forum post reports 77 rapid grants totaling over $50,000 over a few months. We have not verified that post, and we do not treat the total as settled beyond what that post describes.</p>
+<p><strong>Structure.</strong> A short application, a grant decision, and a light reporting requirement, with courses and career support alongside.</p>
+<p><strong>What it does well.</strong> It lowers the barrier to funding small projects. The short application and light reporting respect the time of people doing the work. Its courses give structured learning to people who would otherwise not have it.</p>
+<p><strong>The gap it leaves.</strong> A grant funds a project. It does not, by itself, create a group of people who meet regularly and help one another through their careers. Recipients may have little contact with each other after the grant ends. This fellowship is complementary: it aims to build the peer group and the habit of regular discussion that a grant does not provide.</p>
+<h2>Toastmasters (general knowledge, to verify)</h2>
+<p>Toastmasters is a long-running organization for public speaking. As far as we know, its clubs meet weekly. Meetings use structured roles, such as a timekeeper who keeps speeches on schedule and an evaluator who gives feedback on a speaker's performance. Members also take part in impromptu questions, where they speak with little notice.</p>
+<p><strong>What it does well.</strong> Its roles spread responsibility across the group. Each member has a defined job at every meeting, and feedback is part of the routine. Its weekly rhythm is a model for regular practice.</p>
+<p><strong>The gap it leaves.</strong> Its focus is speaking skill, not the content of a career or a field. It does not help members decide what to work on, and its meetings are not designed around shared intellectual questions.</p>
+<h2>Mastermind groups (general knowledge, to verify)</h2>
+<p>A mastermind group is a small, recurring peer group, often of four to eight people. As commonly described, each member takes a turn in the hot seat and presents a problem, and the others ask questions and offer suggestions. Groups meet on a fixed schedule for an extended period.</p>
+<p><strong>What it does well.</strong> Each member gets focused attention. The rotation of the hot seat makes sure everyone contributes and receives help. The fixed schedule builds trust over time.</p>
+<p><strong>The gap it leaves.</strong> Mastermind groups are usually informal and private, and their quality depends heavily on the people in them. They rarely have a shared curriculum or a route to new opportunities. This fellowship borrows the rotating format but gives the group shared questions and a defined program.</p>
+<h2>Writing groups and critique circles (general knowledge, to verify)</h2>
+<p>Writing groups and critique circles are small groups where members share drafts and receive structured feedback. They usually meet every one to two weeks. Each session often follows a fixed order: the writer reads or presents, the group comments, and the writer responds.</p>
+<p><strong>What it does well.</strong> They build the habit of producing work and of accepting criticism. They are very effective for people who write, and the regular deadline keeps work moving.</p>
+<p><strong>The gap it leaves.</strong> They focus on a single kind of output, usually text. They rarely help members choose a direction or connect to wider networks of practice. This fellowship draws on the critique format for members who write, while offering the same discipline to people working in other forms.</p>
+<h2>Recurse Center (general knowledge, to verify)</h2>
+<p>The Recurse Center runs self-directed programs in batches. Participants choose their own projects. As commonly described, there is no formal teaching. Instead, the community provides a culture of help, with people asking questions, pairing on work, and sharing what they learn.</p>
+<p><strong>What it does well.</strong> It trusts participants to direct their own learning, and it builds a strong community culture around batches. Its norms of help are a clear example of how a group can work without a teacher in charge.</p>
+<p><strong>The gap it leaves.</strong> Its focus is programming and software skill, and its batches are not designed around careers in a specific field. This fellowship keeps the self-directed spirit but adds a shared subject and a set of questions about impact.</p>
+<h2>Y Combinator-style batches (general knowledge, to verify)</h2>
+<p>Y Combinator and similar accelerators run fixed-length batches of startups. As commonly described, each batch runs for a set number of months, with a cohort of companies that start together, regular office hours with advisors, and a demo day at the end.</p>
+<p><strong>What it does well.</strong> Fixed batches create urgency and a shared timeline. Office hours give access to experienced advisors on a regular basis. The cohort is a peer group that often keeps in touch after the program.</p>
+<p><strong>The gap it leaves.</strong> The model is designed for companies, and its selection process is competitive. It does not fit people who want to work in non-commercial roles, such as research, writing, or organizing. This fellowship borrows the batch and office-hours structure but keeps the focus on impact rather than company formation.</p>
+<h2>Comparison</h2>
+<p>The table below sets out the programs side by side. Entries marked as general knowledge have not been verified for this handbook.</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Format and cadence</th>
+<th>Duration</th>
+<th>Selection</th>
+<th>Main strength</th>
+<th>Gap this fellowship addresses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>Cohort with peer community; eight-week programs</td>
+<td>Eight weeks per cohort (verified)</td>
+<td>Application; fee signals commitment; scholarships</td>
+<td>Proven cohort model and peer community</td>
+<td>Not focused on AI safety; community built around another field</td>
+</tr>
+<tr>
+<td>Apart Research</td>
+<td>Weekend sprints, then Studio and Apart Lab</td>
+<td>Days for sprints; longer for lab (outcomes self-reported)</td>
+<td>Selection by quality at each stage</td>
+<td>Wide reach and a clear path to research</td>
+<td>Little ongoing support for people not selected</td>
+</tr>
+<tr>
+<td>BlueDot Impact (Rapid Grants)</td>
+<td>Short application; light impact update</td>
+<td>Grant-based (cap to check on official page)</td>
+<td>Competitive grant decisions</td>
+<td>Low-cost funding for projects</td>
+<td>Funds projects but builds no regular peer group</td>
+</tr>
+<tr>
+<td>Toastmasters (general knowledge, to verify)</td>
+<td>Weekly meetings; defined roles</td>
+<td>Ongoing</td>
+<td>Open membership</td>
+<td>Structured roles and regular feedback</td>
+<td>Focused on speaking, not career direction</td>
+</tr>
+<tr>
+<td>Mastermind groups (general knowledge, to verify)</td>
+<td>Small recurring groups; rotating hot seat</td>
+<td>Ongoing</td>
+<td>Informal, by invitation</td>
+<td>Focused attention for each member</td>
+<td>Informal; no shared curriculum</td>
+</tr>
+<tr>
+<td>Writing groups and critique circles (general knowledge, to verify)</td>
+<td>Regular sessions every one to two weeks</td>
+<td>Ongoing</td>
+<td>Usually open or by invitation</td>
+<td>Discipline and feedback on output</td>
+<td>Focused on one kind of output</td>
+</tr>
+<tr>
+<td>Recurse Center (general knowledge, to verify)</td>
+<td>Self-directed batches; community help</td>
+<td>Batch-based</td>
+<td>Application</td>
+<td>Trust in self-directed learning</td>
+<td>Focused on programming, not on impact careers</td>
+</tr>
+<tr>
+<td>Y Combinator-style batches (general knowledge, to verify)</td>
+<td>Fixed batches; office hours; demo day</td>
+<td>Set number of months</td>
+<td>Competitive</td>
+<td>Urgency, advisors, and a cohort</td>
+<td>Built for companies, not non-commercial roles</td>
+</tr>
+</tbody>
+</table>
+<h2>What this comparison tells us</h2>
+<p>No single program covers all the needs we see. Kernel shows that a cohort can be repeated and that a fee can signal commitment. Apart Research shows how to reach a wide audience and build a pipeline into research. BlueDot shows how small grants can lower the cost of starting. The general practices, from Toastmasters to critique circles, show that regular meetings with defined roles keep people engaged over time.</p>
+<p>This fellowship tries to combine the cohort structure, the regular meeting, the shared questions, and the mutual help into one program aimed at people in the neglected middle. The details of how we will do this are still being decided, and they are described in the rest of this handbook.</p><div class="pager"><span><a href="02-the-junto-history.html">&larr; The Junto: History and What We Borrow</a></span><span><a href="04-format-and-duration.html">Format and Duration &rarr;</a></span></div>
+</main>
+<footer>
+  <div class="wrap">Junto Fellowship for AI Safety · Handbook draft · Built from Markdown in <code>handbook/book/</code>.</div>
+</footer>
+</body>
+</html>

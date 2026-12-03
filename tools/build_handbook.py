@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Build the Junto Fellowship handbook from Markdown chapters.
+
+Source:  handbook/book/*.md   (one chapter per file, sorted by filename)
+Output:  handbook/index.html  (cover and table of contents)
+         handbook/<slug>.html (one page per chapter, with previous/next links)
+
+Usage (from the site root):
+    python3 tools/build_handbook.py
+"""
+
+from __future__ import annotations
+
+import html
+import re
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "handbook" / "book"
+OUT = ROOT / "handbook"
+
+CSS = """
+:root { --paper:#f6f1e7; --ink:#1d1b18; --muted:#6b645a; --accent:#8a3b12; --rule:#d8cdb8; --card:#fffdf8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+header a { color: var(--ink); text-decoration: none; }
+header .brand { font-weight: bold; letter-spacing: 0.04em; }
+header nav { float: right; font-size: 15px; }
+header nav a { margin-left: 18px; color: var(--muted); }
+header nav a:hover { color: var(--accent); }
+.cover { padding: 56px 0 24px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
+h2 { font-size: 1.55rem; font-weight: normal; margin: 40px 0 14px; color: var(--ink); }
+h3 { font-size: 1.15rem; font-weight: bold; margin: 28px 0 10px; }
+h4 { font-size: 1rem; margin: 22px 0 8px; }
+p { margin: 0 0 16px; }
+ul, ol { margin: 0 0 16px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+blockquote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--rule); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--accent); font-weight: bold; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+.toc ol { columns: 1; }
+.toc li { margin-bottom: 8px; }
+.status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.pager a { text-decoration: none; }
+footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { header nav { float: none; margin-top: 8px; } }
+"""
+
+HEADER = """<header>
+  <div class="wrap">
+    <a class="brand" href="{site_root}">Junto Fellowship for AI Safety</a>
+    <nav>
+      <a href="{site_root}#interest">Express interest</a>
+      <a href="{handbook_root}">Handbook</a>
+    </nav>
+  </div>
+</header>"""
+
+FOOTER = """<footer>
+  <div class="wrap">Junto Fellowship for AI Safety · Handbook draft · Built from Markdown in <code>handbook/book/</code>.</div>
+</footer>"""
+
+
+def page(title: str, body: str, *, depth: int) -> str:
+    """Wrap rendered body HTML in the shared page shell.
+
+    depth is 0 for handbook/index.html, 0 for chapter pages too (they sit in handbook/),
+    so both use the same relative roots.
+    """
+    site_root = "../"
+    handbook_root = "./"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{html.escape(title)} · Junto Fellowship for AI Safety</title>
+  <style>{CSS}</style>
+</head>
+<body>
+{HEADER.format(site_root=site_root, handbook_root=handbook_root)}
+<main class="wrap">
+{body}
+</main>
+{FOOTER}
+</body>
+</html>
+"""
+
+
+def read_chapters() -> list[dict]:
+    chapters = []
+    for path in sorted(SRC.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        m = re.search(r"^#\s+(.+)$", text, flags=re.M)
+        title = m.group(1).strip() if m else path.stem
+        slug = path.stem  # e.g. 01-why-this-fellowship
+        chapters.append({"path": path, "slug": slug, "title": title, "text": text})
+    return chapters
+
+
+def render(text: str) -> str:
+    return markdown.markdown(
+        text,
+        extensions=["tables", "fenced_code", "sane_lists"],
+        output_format="html5",
+    )
+
+
+def build_chapter_pages(chapters: list[dict]) -> None:
+    for i, ch in enumerate(chapters):
+        body_html = render(ch["text"])
+        prev_ch = chapters[i - 1] if i > 0 else None
+        next_ch = chapters[i + 1] if i + 1 < len(chapters) else None
+
+        pager_parts = []
+        if prev_ch:
+            pager_parts.append(f'<a href="{prev_ch["slug"]}.html">&larr; {html.escape(prev_ch["title"])}</a>')
+        else:
+            pager_parts.append('<a href="./">&larr; Contents</a>')
+        if next_ch:
+            pager_parts.append(f'<a href="{next_ch["slug"]}.html">{html.escape(next_ch["title"])} &rarr;</a>')
+        else:
+            pager_parts.append('<span></span>')
+        pager = '<div class="pager">' + "".join(f"<span>{p}</span>" for p in pager_parts) + "</div>"
+
+        doc = page(ch["title"], body_html + pager, depth=0)
+        (OUT / f"{ch['slug']}.html").write_text(doc, encoding="utf-8")
+
+
+def build_index(chapters: list[dict]) -> None:
+    items = "\n".join(
+        f'        <li><a href="{ch["slug"]}.html">{html.escape(ch["title"])}</a></li>'
+        for ch in chapters
+    )
+    body = f"""<div class="cover">
+  <p class="eyebrow">Open handbook</p>
+  <h1>Junto Fellowship for AI Safety</h1>
+  <p class="status">A working draft. Anyone can read it and suggest changes. Items marked <em>To be decided</em> are not final.</p>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+{items}
+  </ol>
+</nav>"""
+    (OUT / "index.html").write_text(page("Handbook", body, depth=0), encoding="utf-8")
+
+
+def main() -> None:
+    chapters = read_chapters()
+    if not chapters:
+        raise SystemExit(f"No chapters found in {SRC}")
+    build_chapter_pages(chapters)
+    build_index(chapters)
+    print(f"Built {len(chapters)} chapters into {OUT}")
+
+
+if __name__ == "__main__":
+    main()

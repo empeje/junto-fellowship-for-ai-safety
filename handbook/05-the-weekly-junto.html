@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Weekly Junto · Junto Fellowship for AI Safety</title>
+  <style>
+:root { --paper:#f6f1e7; --ink:#1d1b18; --muted:#6b645a; --accent:#8a3b12; --rule:#d8cdb8; --card:#fffdf8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+header { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+header a { color: var(--ink); text-decoration: none; }
+header .brand { font-weight: bold; letter-spacing: 0.04em; }
+header nav { float: right; font-size: 15px; }
+header nav a { margin-left: 18px; color: var(--muted); }
+header nav a:hover { color: var(--accent); }
+.cover { padding: 56px 0 24px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
+h2 { font-size: 1.55rem; font-weight: normal; margin: 40px 0 14px; color: var(--ink); }
+h3 { font-size: 1.15rem; font-weight: bold; margin: 28px 0 10px; }
+h4 { font-size: 1rem; margin: 22px 0 8px; }
+p { margin: 0 0 16px; }
+ul, ol { margin: 0 0 16px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+blockquote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--rule); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--accent); font-weight: bold; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
+.toc ol { columns: 1; }
+.toc li { margin-bottom: 8px; }
+.status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.pager a { text-decoration: none; }
+footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+@media (max-width: 600px) { header nav { float: none; margin-top: 8px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Junto Fellowship for AI Safety</a>
+    <nav>
+      <a href="../#interest">Express interest</a>
+      <a href="./">Handbook</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<h1>The Weekly Junto</h1>
+<p>The weekly junto is the core of the fellowship. It is a single session in which the group checks what each member committed to, looks at real work, gives useful critique, and leaves with a fresh commitment for the week ahead. This chapter walks through the session step by step.</p>
+<p>The timings below are a proposal. The session length itself is <em>To be decided</em>, as described in the format chapter. The default used here is a 90-minute session.</p>
+<h2>Before the session</h2>
+<p>Preparation matters more than the session itself. Two things need to happen before the group meets.</p>
+<p>First, presenters send their material to the scribe by the day before. That means a short slide set or document, no longer than what can be reviewed in the time given. Second, everyone reads the previous week's log entries. You do not need to read everything, but you should know what the people presenting this week committed to.</p>
+<p>The facilitator checks the rota, confirms who is presenting, and sets up the shared log. The timekeeper has a timer ready.</p>
+<h2>The session, step by step</h2>
+<h3>1. Opening (2 minutes)</h3>
+<p>The facilitator states the purpose of the session, names the presenters, and reads the standing query for the week aloud. The facilitator does not summarise anyone's work at this stage.</p>
+<h3>2. Check-in (10 minutes)</h3>
+<p>Each member, in turn, answers one question: what did you commit to last week, and did you do it? The answer is short. "Yes, I finished the literature table" or "No, I got stuck on the data access request and I have moved it to this week" is enough.</p>
+<p>Check-in is not a place for detailed discussion. If someone needs help, note it and move on. The group can pick it up in critique or after the session.</p>
+<p>Suggested time: about 30 seconds per member for a group of ten or fewer. If the group is larger, shorten it further, or reduce the answer to a yes, a no, or a partial.</p>
+<h3>3. Progress presentations (30 minutes)</h3>
+<p>One or two members present each session. As a proposal, each presenter gets 12 minutes of presentation and 3 minutes of questions, which is 30 minutes for two presenters. The timekeeper enforces the limit.</p>
+<p>Presenters work from a prompt card. The card asks four things:</p>
+<ul>
+<li>What was my commitment last week, and what did I actually do?</li>
+<li>What is the single most important result or change since last time?</li>
+<li>What did I learn that changed my plan, if anything?</li>
+<li>What do I need from the group today?</li>
+</ul>
+<p>The last line matters most. A presenter who says "I need someone to check whether my survey questions are leading" gets far better critique than one who says "any feedback welcome."</p>
+<h3>4. Critique (25 minutes)</h3>
+<p>Critique follows each presentation, in a fixed order. The order keeps the feedback focused and stops the group from jumping straight to fixes.</p>
+<ol>
+<li><strong>What is working.</strong> Start with one or two specific strengths. Be concrete. "The way you defined the threat model in slide three makes the rest easy to follow" is useful. "Looks good" is not.</li>
+<li><strong>The riskiest assumption.</strong> Name the single assumption that, if wrong, would make the most work pointless. Say why you think it is risky.</li>
+<li><strong>Who to talk to.</strong> Suggest a person, a group, or a kind of expert the presenter should contact. This can be inside or outside the fellowship.</li>
+<li><strong>What to try next.</strong> Suggest one concrete next step the presenter could test before the next session.</li>
+</ol>
+<p>Each presenter gets about 10 minutes of critique, with the timekeeper keeping an eye on it. The facilitator makes sure every member who wants to speak gets a turn, and that the four steps are followed in order.</p>
+<h3>5. Standing query (10 minutes)</h3>
+<p>The standing query is a short question from the query list that everyone answers briefly. The facilitator reads it, and each member answers in one or two sentences. The scribe records the answers in the shared log.</p>
+<p>The rule is that everyone answers. Nobody comments on answers during the round. If a particular answer deserves discussion, the facilitator can say so and hold it for the close. The chapter on standing queries explains how queries are chosen and rotated.</p>
+<p>Suggested time: about 40 seconds per member for a group of ten or fewer.</p>
+<h3>6. Commitments (10 minutes)</h3>
+<p>Every member writes a commitment for the next week. A good commitment is specific, checkable, and small enough to finish. "Finish the first version of the threat taxonomy and send it to two readers" is a good commitment. "Work on the project" is not.</p>
+<p>Each member reads their commitment aloud. The scribe records it verbatim in the shared log, with the member's name and the date. Commitments are written down before the session ends, not after, so there is no room for drift.</p>
+<h3>7. Close (3 minutes)</h3>
+<p>The facilitator thanks the presenters and the group, reminds members of the next session's facilitator and presenters, and ends on time. The scribe confirms that the log has the commitments and query answers.</p>
+<h2>Sample agenda (proposal, 90 minutes)</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Step</th>
+<th>Who leads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 to 0:02</td>
+<td>Opening and standing query preview</td>
+<td>Facilitator</td>
+</tr>
+<tr>
+<td>0:02 to 0:12</td>
+<td>Check-in</td>
+<td>Each member, in turn</td>
+</tr>
+<tr>
+<td>0:12 to 0:27</td>
+<td>Presentation 1 (12 minutes) and questions (3 minutes)</td>
+<td>Presenter A</td>
+</tr>
+<tr>
+<td>0:27 to 0:35</td>
+<td>Critique of presentation 1</td>
+<td>Group, led by facilitator</td>
+</tr>
+<tr>
+<td>0:35 to 0:50</td>
+<td>Presentation 2 (12 minutes) and questions (3 minutes)</td>
+<td>Presenter B</td>
+</tr>
+<tr>
+<td>0:50 to 0:55</td>
+<td>Critique of presentation 2 (part one)</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>0:55 to 1:00</td>
+<td>Critique of presentation 2 (part two)</td>
+<td>Group</td>
+</tr>
+<tr>
+<td>1:00 to 1:10</td>
+<td>Standing query</td>
+<td>Facilitator, scribe records</td>
+</tr>
+<tr>
+<td>1:10 to 1:20</td>
+<td>Commitments</td>
+<td>Each member, scribe records</td>
+</tr>
+<tr>
+<td>1:20 to 1:30</td>
+<td>Close</td>
+<td>Facilitator</td>
+</tr>
+</tbody>
+</table>
+<p>The table gives a total of 90 minutes. The critique time is split between the two presenters, so adjust the split if one presenter needs more.</p>
+<h2>Sample session summary (placeholder names)</h2>
+<p>The following is an invented example of what a session record might look like. The names are placeholders.</p>
+<p><strong>Session 7, midpoint week.</strong> Facilitator: Member C. Timekeeper: Member D. Scribe: Member E.</p>
+<p><em>Check-in.</em> Member A finished the data cleaning but did not start the write-up. Member B completed the interview schedule. Member C and Member D both reported partial progress. Member E missed the previous session and reported a catch-up plan.</p>
+<p><em>Presentation 1, Member A.</em> Member A showed the cleaned dataset and a revised scope. The group agreed the scope was now realistic. The riskiest assumption named was that the sample reflected the population of interest. Critique suggested contacting a member of another group who had worked on similar sampling. The next step was to compare two sampling frames on a small subset.</p>
+<p><em>Presentation 2, Member B.</em> Member B presented interview results from three conversations. Strength noted: the questions avoided jargon. Riskiest assumption: that participants would describe their own practice accurately. Suggested contact: a practitioner who runs similar workshops. Next step: run two more interviews with a different question order.</p>
+<p><em>Standing query.</em> The query was about what the member had learned that surprised them. Answers were recorded in full in the shared log.</p>
+<p><em>Commitments recorded.</em>
+- Member A: compare two sampling frames on a subset of at least 50 records, and share the result by next session.
+- Member B: run two interviews with the new question order and update the notes.
+- Member C: draft the midpoint review and circulate it one day before the next session.
+- Member D: contact one external reader for the write-up outline.
+- Member E: finish the catch-up reading from the missed session.</p>
+<p><em>Close.</em> Member C confirmed the next facilitator. The scribe confirmed the log was complete.</p>
+<p>Notice what the record does not contain. It has no grades, no judgments about people, and no advice that was not asked for. It has commitments that someone can check next week.</p><div class="pager"><span><a href="04-format-and-duration.html">&larr; Format and Duration</a></span><span><a href="06-roles-and-facilitation.html">Roles and Facilitation &rarr;</a></span></div>
+</main>
+<footer>
+  <div class="wrap">Junto Fellowship for AI Safety · Handbook draft · Built from Markdown in <code>handbook/book/</code>.</div>
+</footer>
+</body>
+</html>
