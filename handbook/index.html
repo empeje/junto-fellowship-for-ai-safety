@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The open handbook for the Junto Fellowship for AI Safety: purpose, format, weekly sessions, and how the support system works." />
+  <title>Handbook · Junto Fellowship for AI Safety</title>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --ink: #1d1b18;
+      --muted: #6b645a;
+      --accent: #8a3b12;
+      --rule: #d8cdb8;
+      --card: #fffdf8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+    header a { color: var(--ink); text-decoration: none; }
+    header .brand { font-weight: bold; letter-spacing: 0.04em; }
+    header nav { float: right; font-size: 15px; }
+    header nav a { margin-left: 18px; color: var(--muted); }
+    header nav a:hover { color: var(--accent); }
+
+    .intro { padding: 56px 0 24px; }
+    .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
+    .status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
+
+    .toc { padding: 24px 0 8px; }
+    .toc ol { padding-left: 20px; margin: 0; columns: 2; column-gap: 32px; }
+    .toc li { margin-bottom: 6px; font-size: 15px; }
+    .toc a { color: var(--accent); }
+
+    section { padding: 36px 0; border-top: 1px solid var(--rule); }
+    h2 { font-size: 1.5rem; font-weight: normal; margin: 0 0 14px; }
+    h3 { font-size: 1.1rem; font-weight: bold; margin: 24px 0 8px; }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .tbd { color: var(--accent); font-style: italic; }
+
+    dl.terms { margin: 0; }
+    dl.terms dt { font-weight: bold; margin-top: 16px; }
+    dl.terms dd { margin: 4px 0 0; }
+
+    footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+    @media (max-width: 600px) { .toc ol { columns: 1; } header nav { float: none; margin-top: 8px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="../">Junto Fellowship for AI Safety</a>
+      <nav>
+        <a href="../#interest">Express interest</a>
+        <a href="./">Handbook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro wrap">
+      <p class="eyebrow">Open handbook</p>
+      <h1>How the fellowship works</h1>
+      <p class="status">This handbook is a working draft. Anyone can read it and suggest changes. Items marked <span class="tbd">to be decided</span> are not final.</p>
+    </div>
+
+    <nav class="toc wrap" aria-label="Contents">
+      <ol>
+        <li><a href="#purpose">Purpose</a></li>
+        <li><a href="#who">Who it is for</a></li>
+        <li><a href="#format">Format</a></li>
+        <li><a href="#junto">The weekly Junto</a></li>
+        <li><a href="#plan">Your three-month plan</a></li>
+        <li><a href="#support">The support system</a></li>
+        <li><a href="#any-work">Any kind of work counts</a></li>
+        <li><a href="#terms">Terms and logistics</a></li>
+        <li><a href="#contribute">Contribute to this handbook</a></li>
+      </ol>
+    </nav>
+
+    <section class="wrap" id="purpose">
+      <h2>1. Purpose</h2>
+      <p>The fellowship exists for people who want to do more impactful work on AI safety but lack the connections, the feedback, or the structure to get there on their own.</p>
+      <p>Many people already have the skills and experience. What they often lack is a place to turn an idea into something concrete, and a group of peers who will check their progress each week. The fellowship provides that place.</p>
+    </section>
+
+    <section class="wrap" id="who">
+      <h2>2. Who it is for</h2>
+      <p>The fellowship is open to people from anywhere in the world. We especially encourage applicants from outside the United States and the United Kingdom, where access to the AI safety community is often thinner.</p>
+      <p>We look for:</p>
+      <ul>
+        <li>At least two years of professional or project experience in any field.</li>
+        <li>A clear interest in doing more impactful work on AI safety.</li>
+        <li>A willingness to show up weekly and give and receive honest feedback.</li>
+      </ul>
+      <p>You do not need to be a researcher, an engineer, or a job seeker. Writers, creators, educators, organizers, and people who spread ideas to their networks are all welcome.</p>
+    </section>
+
+    <section class="wrap" id="format">
+      <h2>3. Format</h2>
+      <p>The fellowship runs for twelve weeks. Each participant works on one individual project, defined at the start, and reports progress every week.</p>
+      <dl class="terms">
+        <dt>Duration</dt>
+        <dd>Twelve weeks: about four weeks to scope, four to build, and four to finish and hand off.</dd>
+        <dt>Sessions</dt>
+        <dd>One Junto session per week, in a small group.</dd>
+        <dt>Projects</dt>
+        <dd>Each participant brings one project, with a specific, measurable plan that can be finished within three months.</dd>
+      </dl>
+    </section>
+
+    <section class="wrap" id="junto">
+      <h2>4. The weekly Junto</h2>
+      <p>The model is Benjamin Franklin's Junto: a standing group that meets on a regular schedule to help each member improve. Each session follows the same rough structure.</p>
+      <h3>Session outline</h3>
+      <ol>
+        <li><strong>Check-in.</strong> Each member states what they committed to last week and whether they did it.</li>
+        <li><strong>Progress.</strong> One or two members present their work. Keep it to a few minutes each.</li>
+        <li><strong>Critique.</strong> The group asks questions and gives feedback. Start with what is working, then name the biggest risk, then suggest who to talk to or what to try next.</li>
+        <li><strong>Query.</strong> The facilitator poses a weekly question for the whole group to answer briefly.</li>
+        <li><strong>Commitments.</strong> Each member names what they will do before the next session.</li>
+      </ol>
+      <h3>Rotating facilitator</h3>
+      <p>Members take turns facilitating, so the group does not depend on any one person. The facilitator keeps time, keeps the critique on track, and writes up commitments. Facilitation rotates each week through the cohort.</p>
+      <h3>Feedback norms</h3>
+      <ul>
+        <li>Critique the work, not the person.</li>
+        <li>Be specific. "This section is unclear" is less useful than "I could not tell who the audience is."</li>
+        <li>Respect confidentiality. What is shared in the room stays in the room unless the presenter agrees otherwise.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="plan">
+      <h2>5. Your three-month plan</h2>
+      <p>Before joining, each applicant writes a plan that is <strong>specific, measurable, attainable, relevant, and time-bound</strong>. A vague plan ("I want to get into AI safety") is not enough. A useful plan states what will exist at the end of twelve weeks and how someone could check it.</p>
+      <p>Examples of plans that fit the format:</p>
+      <ul>
+        <li>Publish six articles explaining one AI safety topic for a non-specialist audience, and track readership.</li>
+        <li>Run a discussion group in your city for ten people, and document what you learned.</li>
+        <li>Produce a short technical write-up that replicates one published safety result.</li>
+        <li>Build a small tool or resource for people entering the field, and get it used by at least twenty people.</li>
+      </ul>
+      <p>Plans are reviewed by the group in the first weeks and can be revised, but the core commitment should not change without a good reason.</p>
+    </section>
+
+    <section class="wrap" id="support">
+      <h2>6. The support system</h2>
+      <p>Beyond the weekly session, the fellowship is meant to be a support system for members:</p>
+      <ul>
+        <li><strong>Introductions.</strong> Members introduce each other to people who can help with their work.</li>
+        <li><strong>Collaboration.</strong> Members may propose joint projects or co-apply for grants together.</li>
+        <li><strong>Opportunities.</strong> Members share jobs, funding, events, and calls for contributors with the group.</li>
+        <li><strong>Accountability.</strong> The weekly check-in keeps progress visible, even when life gets busy.</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="any-work">
+      <h2>7. Any kind of work counts</h2>
+      <p>A job is one way to have impact. It is not the only one. The fellowship does not treat landing a role as the goal. Projects can take many forms, including:</p>
+      <ul>
+        <li>Writing and publishing (essays, newsletters, explainers).</li>
+        <li>Video and audio content.</li>
+        <li>Community building and organizing local or online groups.</li>
+        <li>Research, engineering, or policy work.</li>
+        <li>Spreading ideas to friends, colleagues, and networks in a deliberate way.</li>
+      </ul>
+      <p>What matters is that the project is concrete, finishable, and aimed at reducing risks from advanced AI.</p>
+    </section>
+
+    <section class="wrap" id="terms">
+      <h2>8. Terms and logistics</h2>
+      <dl class="terms">
+        <dt>Cohort size</dt>
+        <dd class="tbd">To be decided.</dd>
+        <dt>Dates and time zone</dt>
+        <dd class="tbd">To be decided. The first cohort will be announced on the landing page.</dd>
+        <dt>Cost</dt>
+        <dd class="tbd">To be decided. The aim is to keep the fellowship free for participants who cannot afford it.</dd>
+        <dt>Application</dt>
+        <dd class="tbd">To be decided. Use the expression of interest on the landing page for now.</dd>
+      </dl>
+    </section>
+
+    <section class="wrap" id="contribute">
+      <h2>9. Contribute to this handbook</h2>
+      <p>This handbook is open. If something is unclear, wrong, or missing, suggest a change in the project repository. Past participants are especially welcome to add what they learned.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Junto Fellowship for AI Safety · Handbook draft · Inspired by Benjamin Franklin's Junto.
+    </div>
+  </footer>
+
+</body>
+</html>
