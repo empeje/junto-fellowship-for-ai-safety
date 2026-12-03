@@ -43,8 +43,6 @@
     .press.go .sheet { animation: printed 0.3s ease-out 1.25s forwards; }
     @keyframes impress { 0% { transform: translateY(0); } 40% { transform: translateY(7px); } 100% { transform: translateY(0); } }
     @keyframes printed { to { opacity: 1; } }
-    .sound-toggle { font: inherit; font-size: 13px; letter-spacing: 0.06em; background: none; border: 0; color: var(--muted); padding: 4px 0; margin: 12px 0 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .sound-toggle:hover { color: var(--accent); }
     .ink-letter { display: inline-block; opacity: 0; transform-origin: 50% 80%; animation: strike 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
     @keyframes strike {
       0%   { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(1.35); filter: blur(2.5px); text-shadow: none; }
@@ -141,7 +139,6 @@
       </svg>
       <span class="stamp">Coming soon</span>
       <p class="eyebrow">A three-month fellowship</p>
-      <button class="sound-toggle" type="button" aria-pressed="false">Sound: off</button>
       <h1>A three-month fellowship for builders working on AI safety.</h1>
       <p class="lede">
         A weekly Junto, modeled on Benjamin Franklin's: a small group of builders who meet every week,
@@ -207,21 +204,21 @@
   </footer>
 
 <script>
-  // Letterpress headline with an optional typewriter sound.
-  // Sound needs a click first (browser autoplay rules), so it is off by default.
+  // Letterpress headline with a typewriter sound.
+  // Browsers block audio until the visitor interacts with the page. If the sound can
+  // start at load, it does. If not, the headline plays again with sound on the first
+  // click, tap or key press.
   (function () {
     var h = document.querySelector('.hero h1');
     var press = document.querySelector('.press');
-    var btn = document.querySelector('.sound-toggle');
     if (!h) return;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var text = h.textContent;
     h.setAttribute('aria-label', text);
-    var audio = null;
-    var soundOn = false;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var audio = AC ? new AC() : null;
 
     function click(when) {
-      if (!audio) return;
       var len = Math.floor(audio.sampleRate * 0.025);
       var buf = audio.createBuffer(1, len, audio.sampleRate);
       var data = buf.getChannelData(0);
@@ -250,7 +247,7 @@
           span.style.animationDelay = t + 's';
           span.textContent = ch;
           w.appendChild(span);
-          if (withSound) click(t);
+          if (withSound && audio) click(t);
           i++;
         });
         h.appendChild(w);
@@ -265,21 +262,26 @@
       press.classList.add('go');
     }
 
-    if (reduce) { h.textContent = text; return; }
-    strike(1.0, false);
+    function playWithSound(base) {
+      if (audio && audio.state === 'suspended') audio.resume();
+      pressAgain();
+      strike(base, true);
+    }
 
-    if (btn) {
-      btn.addEventListener('click', function () {
-        soundOn = !soundOn;
-        btn.textContent = soundOn ? 'Sound: on' : 'Sound: off';
-        btn.setAttribute('aria-pressed', String(soundOn));
-        if (soundOn) {
-          if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-          audio.resume();
-          pressAgain();
-          strike(0.9, true);
-        }
-      });
+    if (audio && audio.state === 'running') {
+      // Sound allowed at load: play it with the first strike.
+      strike(1.0, true);
+    } else {
+      strike(1.0, false);
+      var unlock = function () {
+        window.removeEventListener('pointerdown', unlock);
+        window.removeEventListener('keydown', unlock);
+        window.removeEventListener('touchstart', unlock);
+        if (audio) audio.resume().then(function () { playWithSound(0.05); }).catch(function () {});
+      };
+      window.addEventListener('pointerdown', unlock);
+      window.addEventListener('keydown', unlock);
+      window.addEventListener('touchstart', unlock);
     }
   })();
 </script>
