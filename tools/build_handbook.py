@@ -70,7 +70,9 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .improve a { font-weight: bold; }
 .comic img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper); }
 footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
-@media (max-width: 600px) { header nav { font-size: 14px; } }
+@media (max-width: 600px) { header nav { font-size: 14px; } .pager { flex-direction: column; gap: 10px; } }
+table { display: block; overflow-x: auto; max-width: 100%; }
+.pager { flex-wrap: wrap; }
 """
 
 HEADER = """<header>

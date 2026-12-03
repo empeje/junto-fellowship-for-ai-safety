@@ -45,7 +45,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       }
-    .hero { padding: 72px 0 48px; }
+    .hero { padding: 72px 24px 48px; }
     .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
     h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 20px; font-weight: normal; }
     .lede { font-size: 1.2rem; color: var(--muted); max-width: 40em; margin: 0 0 32px; }
@@ -100,6 +100,16 @@
     }
 
     footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .format dl { grid-template-columns: 1fr; gap: 2px 0; }
+      .format dt { margin-top: 12px; }
+      .format dd { margin-bottom: 4px; }
+      .lede { font-size: 1.05rem; }
+      h1 { font-size: 2rem; }
+      form.interest { padding: 18px; }
+      .comments { padding-top: 24px; }
+    }
   </style>
 </head>
 <body>
