@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Handbook · Junto Fellowship for AI Safety</title>
   <style>
-:root { --paper:#f6f1e7; --ink:#1d1b18; --muted:#6b645a; --accent:#8a3b12; --rule:#d8cdb8; --card:#fffdf8; }
+:root { --paper:#f4ecd8; --ink:#231f1a; --muted:#6a5f52; --accent:#6e2a1a; --rule:#c9b99a; --card:#faf5e6; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.7; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-header { padding: 24px 0; border-bottom: 1px solid var(--rule); }
+header { padding: 20px 0 14px; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); text-align: center; }
+header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 8px 16px; }
+header .ornament { color: var(--accent); font-size: 20px; line-height: 1; width: 100%; }
 header a { color: var(--ink); text-decoration: none; }
 header .brand { font-weight: bold; letter-spacing: 0.04em; }
-header nav { float: right; font-size: 15px; }
+header nav { font-size: 15px; }
 header nav a { margin-left: 18px; color: var(--muted); }
 header nav a:hover { color: var(--accent); }
 .cover { padding: 56px 0 24px; }
 .eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
 h1 { font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
-h2 { font-size: 1.55rem; font-weight: normal; margin: 40px 0 14px; color: var(--ink); }
+h2 { font-size: 1.55rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; margin: 40px 0 14px; color: var(--accent); }
 h3 { font-size: 1.15rem; font-weight: bold; margin: 28px 0 10px; }
 h4 { font-size: 1rem; margin: 22px 0 8px; }
 p { margin: 0 0 16px; }
@@ -40,12 +42,13 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .pager a { text-decoration: none; }
 footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
-@media (max-width: 600px) { header nav { float: none; margin-top: 8px; } }
+@media (max-width: 600px) { header nav { font-size: 14px; } }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <span class="ornament" aria-hidden="true">&#10086;</span>
     <a class="brand" href="../">Junto Fellowship for AI Safety</a>
     <nav>
       <a href="../#interest">Express interest</a>
