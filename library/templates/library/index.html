@@ -1,0 +1,45 @@
+{% extends "workspace/base.html" %}
+{% block title %}Project library{% endblock %}
+{% block content %}
+  <h1>Project library</h1>
+  <p class="lede">Find work from past and current Juntos that you can try, adapt, or carry forward.</p>
+  <div class="actions">
+    {% if only_mine %}
+      <a href="{% url 'library:index' %}">Browse shared projects</a>
+    {% else %}
+      <a href="{% url 'library:index' %}?mine=1">My handoffs</a>
+    {% endif %}
+    {% if can_create %}
+      <a href="{% url 'library:create' %}" class="button">Create a handoff</a>
+    {% endif %}
+  </div>
+
+  <h2>{% if only_mine %}My handoffs{% else %}Shared projects{% endif %}</h2>
+  <form method="get" class="form-stack" role="search">
+    {% if only_mine %}<input type="hidden" name="mine" value="1">{% endif %}
+    <label for="project-search">Search by title, audience, or outcome</label>
+    <div><input id="project-search" type="search" name="q" maxlength="200" value="{{ search }}"></div>
+    <div class="actions">
+      <button class="button secondary">Search</button>
+      {% if search %}<a href="{% url 'library:index' %}{% if only_mine %}?mine=1{% endif %}">Clear search</a>{% endif %}
+    </div>
+  </form>
+
+  {% for project in page %}
+    <article class="paper">
+      <h3><a href="{% url 'library:detail' project.pk %}">{{ project.title }}</a></h3>
+      <p class="muted">{{ project.cohort.name }}{% if only_mine %} · {% if project.shared_at %}Shared{% else %}Private{% endif %}{% endif %}{% if project.reuse_count %} · {{ project.reuse_count }} reuse report{{ project.reuse_count|pluralize }}{% endif %}</p>
+      {% if project.outcome %}<p>{{ project.outcome|truncatechars:220 }}</p>{% endif %}
+    </article>
+  {% empty %}
+    <p>{% if search %}No projects match this search.{% elif only_mine %}Your handoffs will appear here.{% else %}Shared projects will appear here when fellows publish their handoffs.{% endif %}</p>
+  {% endfor %}
+
+  {% if page.paginator.num_pages > 1 %}
+    <nav class="actions" aria-label="Project result pages">
+      {% if page.has_previous %}<a href="?{% if only_mine %}mine=1&amp;{% endif %}q={{ search|urlencode }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?{% if only_mine %}mine=1&amp;{% endif %}q={{ search|urlencode }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

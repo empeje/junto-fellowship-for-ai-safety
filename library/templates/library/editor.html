@@ -1,0 +1,26 @@
+{% extends "workspace/base.html" %}
+{% load static %}
+{% block title %}{% if project %}Edit handoff{% else %}Create a handoff{% endif %}{% endblock %}
+{% block content %}
+  <p><a href="{% if project %}{% url 'library:detail' project.pk %}{% else %}{% url 'library:index' %}{% endif %}">Back to {% if project %}handoff{% else %}project library{% endif %}</a></p>
+  <h1>{% if project %}Edit handoff{% else %}Create a handoff{% endif %}</h1>
+  {% if project.shared_at %}
+    <p class="lede">Saving updates the shared handoff. You can make it private from the handoff page.</p>
+  {% else %}
+    <p class="lede">Save a private draft. You can share it with the workspace when it’s ready.</p>
+  {% endif %}
+
+  <form method="post" class="form-stack" id="handoff-editor">
+    {% csrf_token %}
+    {% if not project %}
+      <div id="local-handoff-import" hidden>
+        <button type="button" class="button secondary" id="fill-local-handoff">Fill from this browser’s handoff</button>
+        <p class="helptext">Copies into empty fields.</p>
+        <p class="helptext" id="local-handoff-status" role="status"></p>
+      </div>
+      <script src="{% static 'library/import-handoff.js' %}" defer></script>
+    {% endif %}
+    {{ form.as_div }}
+    <button class="button">{% if project.shared_at %}Save changes{% else %}Save private handoff{% endif %}</button>
+  </form>
+{% endblock %}

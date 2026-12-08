@@ -1,0 +1,70 @@
+{% extends "workspace/base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'library:index' %}{% if owner %}?mine=1{% endif %}">Back to {% if owner %}my handoffs{% else %}project library{% endif %}</a></p>
+  <h1>{{ project.title }}</h1>
+  <p class="muted">{{ project.cohort.name }} · {% if project.shared_at %}Shared with the Junto workspace{% else %}Private handoff{% endif %}</p>
+  <div class="actions">
+    <a class="button secondary" href="{% url 'library:download' project.pk %}">Download Markdown</a>
+    {% if owner %}<a class="button secondary" href="{% url 'library:edit' project.pk %}">Edit handoff</a>{% endif %}
+  </div>
+
+  {% if sections %}
+    <article class="paper">
+      {% for name, label, value in sections %}
+        <h2>{{ label }}</h2>
+        {% if name == "artifact" and project.artifact_link %}
+          <p><a href="{{ project.artifact_link }}" rel="noreferrer">{{ value }}</a></p>
+        {% else %}
+          <p>{{ value|linebreaksbr }}</p>
+        {% endif %}
+      {% endfor %}
+    </article>
+  {% endif %}
+
+  {% if owner %}
+    <h2>Sharing</h2>
+    {% if project.shared_at %}
+      <form method="post" action="{% url 'library:withdraw' project.pk %}">
+        {% csrf_token %}
+        <button class="button secondary">Make handoff private</button>
+      </form>
+    {% elif missing_sharing_fields %}
+      <p>Complete these fields to share the handoff.</p>
+      <ul>{% for label in missing_sharing_fields %}<li>{{ label }}</li>{% endfor %}</ul>
+    {% else %}
+      <form method="post" action="{% url 'library:share' project.pk %}" class="form-stack">
+        {% csrf_token %}
+        {{ sharing_form.as_div }}
+        <button class="button">Share with the workspace</button>
+      </form>
+    {% endif %}
+  {% endif %}
+
+  {% if project.shared_at or reuse_count %}
+    <h2>Reuse reports</h2>
+    {% if reuse_count %}
+      <p>{{ reuse_count }} workspace member{{ reuse_count|pluralize }} reported using this project.</p>
+    {% else %}
+      <p>Reuse reports will appear here when someone tries this work.</p>
+    {% endif %}
+    {% if owner %}
+      {% for note in reuse_notes %}
+        <article class="paper"><p>{{ note.note|linebreaksbr }}</p></article>
+      {% endfor %}
+    {% else %}
+      <h3>{% if existing_note %}Edit your reuse note{% else %}Record how you reused this work{% endif %}</h3>
+      <form method="post" action="{% url 'library:reuse' project.pk %}" class="form-stack">
+        {% csrf_token %}
+        {{ reuse_form.as_div }}
+        <button class="button">Save reuse note</button>
+      </form>
+      {% if existing_note %}
+        <form method="post" class="actions" action="{% url 'library:remove_reuse' project.pk %}">
+          {% csrf_token %}
+          <button class="text-button">Remove my note</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+{% endblock %}
