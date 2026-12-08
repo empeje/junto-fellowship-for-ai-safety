@@ -45,4 +45,4 @@ uv run --locked python manage.py test
 uv run --locked python -m unittest discover -s tests
 ```
 
-GitHub Pages can serve the public pages from the repository root. The full workspace needs a Django server.
+GitHub Pages can serve the public pages from the repository root. Follow the [production runbook](docs/production.md) to host the full workspace with Django and PostgreSQL.
