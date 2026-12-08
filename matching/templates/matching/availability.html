@@ -1,0 +1,16 @@
+{% extends "workspace/base.html" %}
+{% block title %}Weekly availability{% endblock %}
+{% block content %}
+  <p><a href="{% url 'core:dashboard' %}">Workspace</a> / {{ cohort.name }}</p>
+  <h1>Weekly availability</h1>
+  <p class="lede">Choose times you can attend every week. Your cohort organizers use these windows to propose a group.</p>
+  {% if can_edit %}
+    <form method="post" class="form-stack">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="button">Save availability</button>
+    </form>
+  {% else %}
+    <p>Availability has closed for this cohort.</p>
+  {% endif %}
+{% endblock %}
