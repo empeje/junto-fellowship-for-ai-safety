@@ -38,6 +38,10 @@ class WorkspaceFlowTests(TestCase):
         token = self.client.cookies["csrftoken"].value
         return self.client.post(url, data or {}, headers={"X-CSRFToken": token}, **kwargs)
 
+    def assert_private(self, response):
+        policy = {value.strip() for value in response.headers["Cache-Control"].split(",")}
+        self.assertTrue({"no-store", "private"}.issubset(policy), policy)
+
     def test_enroll_match_schedule_and_record_a_private_commitment(self):
         self.client = Client(enforce_csrf_checks=True)
         dashboard = reverse("core:dashboard")
@@ -45,9 +49,13 @@ class WorkspaceFlowTests(TestCase):
         organizer_url = reverse("matching:organizer", args=[self.cohort.pk])
         availability_url = reverse("matching:availability", args=[self.cohort.pk])
         self.assertContains(self.client.get(reverse("home")), "Member workspace")
+        self.assertNotIn("no-store", self.client.get(reverse("handbook")).headers.get("Cache-Control", ""))
+        self.assert_private(self.client.get(reverse("login")))
         self.assertRedirects(self.client.get(dashboard), f"{reverse('login')}?next={dashboard}")
 
         self.sign_in(self.organizer)
+        self.assert_private(self.client.get(dashboard))
+        self.assert_private(self.client.get(organizer_url))
         self.assertContains(self.client.get(cohort_url), organizer_url)
         for candidate in (self.avery, self.blake):
             response = self.post(reverse("core:membership_add", args=[self.cohort.pk]), {
@@ -89,6 +97,7 @@ class WorkspaceFlowTests(TestCase):
             "next_step": commitment,
         }), week_one_url)
         self.assertContains(self.client.get(week_one_url), commitment)
+        self.assert_private(self.client.get(week_one_url))
         self.assertContains(self.client.get(reverse("weekly:session_detail", args=[group.pk, 2])), commitment)
         self.assertEqual(Commitment.objects.get(session__group=group, user=self.blake).next_step, commitment)
 
