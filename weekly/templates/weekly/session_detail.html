@@ -1,0 +1,87 @@
+{% extends "workspace/base.html" %}
+{% load tz %}
+
+{% block title %}{{ group.name }} · Week {{ session.week }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'weekly:group_sessions' group.pk %}">{{ group.name }} sessions</a></p>
+  <h1>Week {{ session.week }}</h1>
+  {% if session.status == 'scheduled' %}
+    <p class="lede">{{ session.starts_at|timezone:meeting_zone|date:"l, M j, Y H:i" }} · {{ group.timezone }} · {{ session.duration_minutes }} minutes</p>
+  {% else %}
+    <p class="lede">{{ session.get_status_display }} · Originally planned for {{ session.scheduled_day|date:"l, M j, Y" }}</p>
+  {% endif %}
+  {% if can_edit_session %}
+    <p class="actions"><a class="button secondary" href="{% url 'weekly:edit_session' group.pk session.week %}">Edit time and roles</a></p>
+  {% endif %}
+
+  <section>
+    <h2>Roles and agenda</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Role</th><th scope="col">Member</th></tr></thead>
+        <tbody>
+          {% for role, assignee, unavailable in roles %}
+            <tr><th scope="row">{{ role }}</th><td>
+              {% if assignee %}{{ assignee.get_full_name|default:assignee.get_username }}{% else %}Unassigned{% endif %}
+              {% if unavailable %}<span class="muted"> · Reassignment needed</span>{% endif %}
+            </td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if session.standing_query %}
+      <h3>Standing query</h3>
+      <p>{{ session.standing_query }}</p>
+    {% endif %}
+    {% if session.notes %}
+      <h3>Group notes</h3>
+      <p>{{ session.notes|linebreaksbr }}</p>
+    {% endif %}
+    <h3>Agenda</h3>
+    <ol>
+      {% for minutes, label in agenda %}<li>{{ label }} <span class="muted">· {{ minutes }} minutes</span></li>{% endfor %}
+    </ol>
+  </section>
+
+  {% if previous %}
+    <section>
+      <h2>Commitments from week {{ previous.week }}</h2>
+      {% for entry in prior_commitments %}
+        <div class="paper">
+          <h3>{{ entry.user.get_full_name|default:entry.user.get_username }}</h3>
+          <p>{{ entry.next_step }}</p>
+          <p class="muted">{{ entry.get_status_display }}{% if entry.result_note %} · {{ entry.result_note }}{% endif %}</p>
+        </div>
+      {% empty %}
+        <p>No commitments were recorded for the previous session.</p>
+      {% endfor %}
+      {% if check_in_form %}
+        <h3>Check in on your commitment</h3>
+        <form class="form-stack" method="post" action="{% url 'weekly:save_check_in' group.pk session.week %}">
+          {% csrf_token %}
+          {{ check_in_form.as_div }}
+          <button class="button">Save check-in</button>
+        </form>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  <section>
+    <h2>Commitments for next week</h2>
+    {% for entry in commitments %}
+      <div class="paper">
+        <h3>{{ entry.user.get_full_name|default:entry.user.get_username }}</h3>
+        <p>{{ entry.next_step }}</p>
+      </div>
+    {% empty %}
+      <p>No commitments have been recorded for this session.</p>
+    {% endfor %}
+    {% if commitment_form %}
+      <form class="form-stack" method="post" action="{% url 'weekly:save_commitment' group.pk session.week %}">
+        {% csrf_token %}
+        {{ commitment_form.as_div }}
+        <button class="button">Save commitment</button>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}

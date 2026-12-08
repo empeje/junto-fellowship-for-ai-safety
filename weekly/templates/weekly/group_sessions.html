@@ -1,0 +1,55 @@
+{% extends "workspace/base.html" %}
+{% load tz %}
+
+{% block title %}{{ group.name }} sessions{% endblock %}
+{% block content %}
+  <p><a href="{% url 'core:dashboard' %}">Workspace</a></p>
+  <h1>{{ group.name }} sessions</h1>
+  <p class="lede">{{ group.cohort.name }} · Meeting times in {{ group.timezone }}</p>
+
+  {% if next_session %}
+    <section class="paper">
+      <h2>Next meeting</h2>
+      <p>{{ next_session.starts_at|timezone:meeting_zone|date:"l, M j, Y H:i" }} · {{ next_session.duration_minutes }} minutes</p>
+      <a class="button" href="{% url 'weekly:session_detail' group.pk next_session.week %}">Open week {{ next_session.week }}</a>
+    </section>
+  {% endif %}
+
+  {% if can_generate %}
+    {% if group.start_time %}
+      <form class="actions" method="post" action="{% url 'weekly:generate' group.pk %}">
+        {% csrf_token %}
+        <button class="button secondary">Generate missing sessions</button>
+      </form>
+    {% else %}
+      <p>Set the group's recurring meeting time before generating sessions.</p>
+    {% endif %}
+  {% endif %}
+
+  {% if sessions %}
+    <h2>All weeks</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Week</th><th scope="col">Meeting time</th><th scope="col">Facilitator</th><th scope="col">Presenter</th></tr></thead>
+        <tbody>
+          {% for session in sessions %}
+            <tr>
+              <th scope="row"><a href="{% url 'weekly:session_detail' group.pk session.week %}">Week {{ session.week }}</a></th>
+              <td>
+                {% if session.status == 'scheduled' %}
+                  {{ session.starts_at|timezone:meeting_zone|date:"D, M j H:i" }}
+                {% else %}
+                  {{ session.get_status_display }} · {{ session.scheduled_day|date:"D, M j" }}
+                {% endif %}
+              </td>
+              <td>{% if session.facilitator %}{{ session.facilitator.get_full_name|default:session.facilitator.get_username }}{% else %}Unassigned{% endif %}</td>
+              <td>{% if session.presenter %}{{ session.presenter.get_full_name|default:session.presenter.get_username }}{% else %}Unassigned{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Sessions will appear here once a facilitator generates the schedule.</p>
+  {% endif %}
+{% endblock %}

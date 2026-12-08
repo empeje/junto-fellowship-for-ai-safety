@@ -1,0 +1,13 @@
+{% extends "workspace/base.html" %}
+
+{% block title %}Edit week {{ session.week }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'weekly:session_detail' group.pk session.week %}">Back to week {{ session.week }}</a></p>
+  <h1>Edit week {{ session.week }}</h1>
+  <p class="lede">{{ group.name }} · {{ group.cohort.name }}</p>
+  <form class="form-stack" method="post">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="button">Save session</button>
+  </form>
+{% endblock %}
