@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+from .database import postgres_database
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-local-development-only"
 DEBUG = True
@@ -46,6 +48,8 @@ TEMPLATES = [
 ]
 WSGI_APPLICATION = "junto.wsgi.application"
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "workspace.sqlite3"}}
+if os.environ.get("DATABASE_URL"):
+    DATABASES["default"] = postgres_database(os.environ["DATABASE_URL"])
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
