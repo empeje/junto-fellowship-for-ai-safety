@@ -1,0 +1,4 @@
+participant,timezone,weekday,start,end
+Avery,America/New_York,Mon,09:00,12:00
+Blake,Europe/London,Mon,13:00,17:00
+Casey,Asia/Kolkata,Mon,18:30,21:00
