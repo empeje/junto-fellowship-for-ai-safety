@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="handoff.css">
+  <script src="handoff.js" defer></script>
+  <title>Project handoff · Junto Fellowship for AI Safety</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="../"><span aria-hidden="true">❦</span> Junto Fellowship for AI Safety</a>
+      <a href="../handbook/04-format-and-duration.html">Fellowship format</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Project handoff</h1>
+      <p>Leave a note that helps someone outside your Junto find your work, try it, and pick up where you left off.</p>
+    </div>
+
+    <noscript><p>Enable JavaScript to preview and download your handoff note.</p></noscript>
+
+    <div class="workspace">
+      <div>
+        <div class="draft-bar">
+          <h2>Draft your note</h2>
+          <div class="draft-actions">
+            <button class="text-button" id="load-example" type="button" disabled>Load example</button>
+            <button class="text-button" id="clear-draft" type="button" disabled>Clear draft</button>
+          </div>
+        </div>
+
+        <form id="handoff-form">
+          <fieldset>
+            <legend>The work</legend>
+            <label for="project-title">Project title</label>
+            <input id="project-title" name="title" placeholder="Model card review checklist">
+
+            <label for="audience">Who is it for?</label>
+            <input id="audience" name="audience" placeholder="People preparing model cards for release">
+
+            <label for="outcome">What did you build or find?</label>
+            <textarea id="outcome" name="outcome" rows="3" placeholder="Describe the result in a few sentences."></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>How to use it</legend>
+            <label for="artifact">Where can someone find it?</label>
+            <input id="artifact" name="artifact" placeholder="A repository, report link, or file path">
+
+            <label for="instructions">What should they try first?</label>
+            <textarea id="instructions" name="instructions" rows="3" placeholder="Give one concrete way to try or review the work."></textarea>
+
+            <label for="evidence">What happened when someone tried it? <span class="optional">Optional</span></label>
+            <textarea id="evidence" name="evidence" rows="3" placeholder="Record what they did and what you learned."></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>What comes next</legend>
+            <label for="limitations">What is still open?</label>
+            <textarea id="limitations" name="limitations" rows="3" placeholder="Name a limitation, open question, or unfinished piece."></textarea>
+
+            <label for="next-step">How can someone carry it forward?</label>
+            <textarea id="next-step" name="nextStep" rows="3" placeholder="Suggest a next step or share a way to reach you."></textarea>
+          </fieldset>
+        </form>
+      </div>
+
+      <aside class="preview" aria-labelledby="preview-heading">
+        <div class="preview-bar">
+          <h2 id="preview-heading">Preview</h2>
+          <button class="download" id="download-note" type="button" disabled>Download Markdown</button>
+        </div>
+        <article class="note">
+          <h3 id="note-title">Project handoff</h3>
+          <p class="empty" id="empty-preview">Your note will appear here as you write.</p>
+          <div id="note-sections"></div>
+        </article>
+        <p class="storage-note" id="storage-note">Drafts are saved in this browser.</p>
+        <p class="action-status" id="action-status" role="status"></p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

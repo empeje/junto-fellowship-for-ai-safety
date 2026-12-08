@@ -64,6 +64,8 @@ In week eleven, you write up. The write-up covers the question, what you did, wh
 
 In week twelve, you hand off and decide what comes next. Handing off means leaving your project in a state that someone else can pick up: a readme, a clear list of open problems, and a way to reach you. Deciding what comes next means choosing one of three paths: continue the project alone, continue it with collaborators, or stop and record why. All three are acceptable outcomes.
 
+Use the [project handoff tool](../handoff/) to draft a note another person can follow. Include one concrete way to try your work and what happened if someone tried it. Download the note as Markdown for your repository or project folder.
+
 What you produce:
 
 - A shipped artifact, or a dated plan to ship (weeks 9 and 10)
