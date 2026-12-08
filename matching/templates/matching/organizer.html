@@ -1,0 +1,48 @@
+{% extends "workspace/base.html" %}
+{% block title %}Match groups{% endblock %}
+{% block content %}
+  <p><a href="{% url 'core:dashboard' %}">Workspace</a> / {{ cohort.name }}</p>
+  <h1>Match groups</h1>
+  <p class="lede">Preview groups for fellows who are still unassigned. Confirmed groups keep their members.</p>
+  <p>{{ cohort.weeks }} weeks · {{ cohort.duration_minutes }} minutes · {{ cohort.timezone }}</p>
+  {% if error %}<p class="messages" role="alert">{{ error }}</p>{% endif %}
+  {% if can_edit %}
+    <form method="post" class="form-stack" aria-label="Preview settings">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <p class="muted">The preview checks starts every {{ start_interval }} minutes across all cohort weeks.</p>
+      <button class="button secondary">Preview groups</button>
+    </form>
+  {% else %}
+    <p>Matching has closed for this cohort.</p>
+  {% endif %}
+
+  {% if preview %}
+    <h2>Proposed groups</h2>
+    {% if preview.locked_count %}<p>{{ preview.locked_count }} fellows already have an assignment.</p>{% endif %}
+    {% for group in preview.groups %}
+      <section class="paper">
+        <h3>{{ group.weekday }} at {{ group.start|time:"H:i" }} {{ cohort.timezone }}</h3>
+        <p>{{ group.members|join:", " }}</p>
+      </section>
+    {% empty %}
+      <p>No new groups fit the current availability and group sizes.</p>
+    {% endfor %}
+    {% if preview.unplaced %}
+      <h2>Fellows awaiting a group</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Fellow</th><th scope="col">Reason</th></tr></thead>
+          <tbody>{% for member, reason in preview.unplaced %}<tr><td>{{ member }}</td><td>{{ reason }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if preview.token %}
+      <form class="actions" method="post" action="{% url 'matching:confirm' cohort.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="token" value="{{ preview.token }}">
+        <button class="button">Confirm {{ preview.groups|length }} group{{ preview.groups|pluralize }}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+{% endblock %}
