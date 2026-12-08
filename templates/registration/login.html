@@ -1,0 +1,11 @@
+{% extends "workspace/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+  <h1>Sign in to Junto</h1>
+  <form method="post" class="form-stack">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="button">Sign in</button>
+  </form>
+{% endblock %}
