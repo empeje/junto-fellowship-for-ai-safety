@@ -1,3 +1,30 @@
 {% extends "workspace/base.html" %}
 {% block title %}Workspace{% endblock %}
-{% block content %}<h1>Workspace</h1>{% endblock %}
+{% block content %}
+  <h1>Workspace</h1>
+  {% if perms.core.add_cohort %}
+    <p><a class="button" href="{% url 'core:cohort_create' %}">Create cohort</a></p>
+  {% endif %}
+  <h2>Your groups</h2>
+  <ul>
+    {% for group in groups %}
+      <li>
+        <a href="{% url 'core:group_detail' group_id=group.pk %}">{{ group.name }}</a>
+        <span class="muted"> in {{ group.cohort.name }}</span>
+      </li>
+    {% empty %}
+      <li>You have no group assignments yet.</li>
+    {% endfor %}
+  </ul>
+  <h2>Your cohorts</h2>
+  <ul>
+    {% for cohort in cohorts %}
+      <li>
+        <a href="{% url 'core:cohort_detail' cohort_id=cohort.pk %}">{{ cohort.name }}</a>
+        <span class="muted"> · {{ cohort.get_status_display }}</span>
+      </li>
+    {% empty %}
+      <li>You have no cohort assignments yet.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
