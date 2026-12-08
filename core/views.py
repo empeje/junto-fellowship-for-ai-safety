@@ -69,6 +69,7 @@ def cohort_detail(request, cohort_id):
         "cohort": cohort,
         "groups": groups_for(request.user).filter(cohort=cohort),
         "can_manage": can_manage,
+        "can_submit_availability": cohort.memberships.filter(user=request.user, is_active=True).exists(),
         "members": (
             cohort.memberships.select_related("group", "user").order_by("user__username") if can_manage else []
         ),

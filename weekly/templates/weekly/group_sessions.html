@@ -3,7 +3,7 @@
 
 {% block title %}{{ group.name }} sessions{% endblock %}
 {% block content %}
-  <p><a href="{% url 'core:dashboard' %}">Workspace</a></p>
+  <p><a href="{% url 'core:group_detail' group_id=group.pk %}">{{ group.name }}</a></p>
   <h1>{{ group.name }} sessions</h1>
   <p class="lede">{{ group.cohort.name }} · Meeting times in {{ group.timezone }}</p>
 

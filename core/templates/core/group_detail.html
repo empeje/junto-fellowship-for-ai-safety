@@ -8,9 +8,12 @@
   {% else %}
     <p class="lede">A weekly time hasn't been set yet.</p>
   {% endif %}
-  {% if can_manage %}
-    <p><a class="button" href="{% url 'core:group_edit' group_id=group.pk %}">Edit group</a></p>
-  {% endif %}
+  <p class="actions">
+    <a class="button" href="{% url 'weekly:group_sessions' group_id=group.pk %}">Weekly sessions</a>
+    {% if can_manage %}
+      <a class="button secondary" href="{% url 'core:group_edit' group_id=group.pk %}">Edit group</a>
+    {% endif %}
+  </p>
 
   <section aria-labelledby="facilitators-heading">
     <h2 id="facilitators-heading">Facilitators</h2>

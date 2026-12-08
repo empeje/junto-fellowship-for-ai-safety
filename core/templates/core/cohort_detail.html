@@ -4,10 +4,16 @@
   <p><a href="{% url 'core:dashboard' %}">Workspace</a></p>
   <h1>{{ cohort.name }}</h1>
   <p class="lede">{{ cohort.get_status_display }} · Starts {{ cohort.start_date|date:"j F Y" }} · {{ cohort.weeks }} week{{ cohort.weeks|pluralize }}</p>
-  {% if can_manage %}
+  {% if can_manage or can_submit_availability %}
     <p class="actions">
-      <a class="button" href="{% url 'core:group_create' cohort_id=cohort.pk %}">Create group</a>
-      <a class="button secondary" href="{% url 'core:cohort_edit' cohort_id=cohort.pk %}">Edit cohort</a>
+      {% if can_manage %}
+        <a class="button" href="{% url 'matching:organizer' cohort_id=cohort.pk %}">Match groups</a>
+        <a class="button secondary" href="{% url 'core:group_create' cohort_id=cohort.pk %}">Create group</a>
+        <a class="button secondary" href="{% url 'core:cohort_edit' cohort_id=cohort.pk %}">Edit cohort</a>
+      {% endif %}
+      {% if can_submit_availability %}
+        <a class="button secondary" href="{% url 'matching:availability' cohort_id=cohort.pk %}">Your availability</a>
+      {% endif %}
     </p>
   {% endif %}
 
