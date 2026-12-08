@@ -1,0 +1,59 @@
+{% extends "workspace/base.html" %}
+{% block title %}{{ group.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'core:cohort_detail' cohort_id=group.cohort_id %}">{{ group.cohort.name }}</a></p>
+  <h1>{{ group.name }}</h1>
+  {% if group.start_time is not None %}
+    <p class="lede">{{ group.get_weekday_display }} at {{ group.start_time|time:"H:i" }} {{ group.timezone }} · {{ group.cohort.duration_minutes }} minutes</p>
+  {% else %}
+    <p class="lede">A weekly time hasn't been set yet.</p>
+  {% endif %}
+  {% if can_manage %}
+    <p><a class="button" href="{% url 'core:group_edit' group_id=group.pk %}">Edit group</a></p>
+  {% endif %}
+
+  <section aria-labelledby="facilitators-heading">
+    <h2 id="facilitators-heading">Facilitators</h2>
+    {% if facilitators %}
+      <ul>
+        {% for facilitator in facilitators %}
+          {% with full_name=facilitator.get_full_name|default:facilitator.get_username %}
+            <li>
+              <div class="actions">
+                <span>{{ full_name }}</span>
+                {% if can_manage %}
+                  <form action="{% url 'core:facilitator_remove' group_id=group.pk user_id=facilitator.pk %}" method="post">
+                    {% csrf_token %}
+                    <button class="text-button" aria-label="Remove facilitator access for {{ full_name }}">Remove access</button>
+                  </form>
+                {% endif %}
+              </div>
+            </li>
+          {% endwith %}
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>This group has no assigned facilitator yet.</p>
+    {% endif %}
+    {% if can_manage %}
+      <form class="form-stack" action="{% url 'core:facilitator_add' group_id=group.pk %}" method="post">
+        {% csrf_token %}
+        {{ facilitator_form.as_div }}
+        <button class="button secondary">Grant facilitator access</button>
+      </form>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="members-heading">
+    <h2 id="members-heading">Fellows</h2>
+    {% if members %}
+      <ul>
+        {% for member in members %}
+          <li>{{ member.user.get_full_name|default:member.user.get_username }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No fellows are assigned yet.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -54,7 +54,7 @@ class Group(models.Model):
             models.CheckConstraint(
                 condition=(
                     models.Q(weekday__isnull=True, start_time__isnull=True)
-                    | models.Q(weekday__gte=0, weekday__lte=6, start_time__isnull=False)
+                    | models.Q(weekday__gte=0, weekday__lte=6, weekday__isnull=False, start_time__isnull=False)
                 ),
                 name="core_group_complete_schedule",
             ),
@@ -80,8 +80,20 @@ class Membership(models.Model):
 
     def clean(self):
         super().clean()
+        self.validate_group_cohort()
+
+    def validate_group_cohort(self):
         if self.group_id and self.group.cohort_id != self.cohort_id:
             raise ValidationError({"group": "Choose a group from this cohort."})
+
+    def save(self, *args, **kwargs):
+        self.validate_group_cohort()
+        return super().save(*args, **kwargs)
+
+    def revoke_facilitations_if_paused(self):
+        if not self.is_active:
+            groups = self.user.facilitated_groups.filter(cohort_id=self.cohort_id)
+            self.user.facilitated_groups.remove(*groups)
 
     def __str__(self):
         return f"{self.user} · {self.cohort}"

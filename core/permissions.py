@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import F, Q
 
 from .models import Cohort, Group
 
@@ -11,7 +11,7 @@ def groups_for(user):
     return Group.objects.filter(
         Q(cohort__organizers=user)
         | Q(facilitators=user)
-        | Q(memberships__user=user, memberships__is_active=True)
+        | Q(memberships__user=user, memberships__is_active=True, memberships__cohort_id=F("cohort_id"))
     ).distinct()
 
 

@@ -1,0 +1,56 @@
+{% extends "workspace/base.html" %}
+{% block title %}{{ cohort.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'core:dashboard' %}">Workspace</a></p>
+  <h1>{{ cohort.name }}</h1>
+  <p class="lede">{{ cohort.get_status_display }} · Starts {{ cohort.start_date|date:"j F Y" }} · {{ cohort.weeks }} week{{ cohort.weeks|pluralize }}</p>
+  {% if can_manage %}
+    <p class="actions">
+      <a class="button" href="{% url 'core:group_create' cohort_id=cohort.pk %}">Create group</a>
+      <a class="button secondary" href="{% url 'core:cohort_edit' cohort_id=cohort.pk %}">Edit cohort</a>
+    </p>
+  {% endif %}
+
+  <section aria-labelledby="groups-heading">
+    <h2 id="groups-heading">Groups</h2>
+    {% if groups %}
+      <ul>
+        {% for group in groups %}
+          <li><a href="{% url 'core:group_detail' group_id=group.pk %}">{{ group.name }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No group assignments here yet.</p>
+    {% endif %}
+  </section>
+
+  {% if can_manage %}
+    <section aria-labelledby="roster-heading">
+      <h2 id="roster-heading">Cohort roster</h2>
+      <p><a class="button secondary" href="{% url 'core:membership_add' cohort_id=cohort.pk %}">Add fellow</a></p>
+      {% if members %}
+        <div class="table-scroll">
+          <table aria-labelledby="roster-heading">
+            <thead>
+              <tr><th scope="col">Fellow</th><th scope="col">Group</th><th scope="col">Access</th><th scope="col">Membership</th></tr>
+            </thead>
+            <tbody>
+              {% for member in members %}
+                {% with full_name=member.user.get_full_name|default:member.user.get_username %}
+                  <tr>
+                    <td>{{ full_name }}</td>
+                    <td>{% if member.group and member.group.cohort_id == cohort.pk %}{{ member.group }}{% else %}Unassigned{% endif %}</td>
+                    <td>{% if not member.is_active %}Paused{% elif not member.user.is_active %}Account inactive{% else %}Active{% endif %}</td>
+                    <td><a href="{% url 'core:membership_edit' cohort_id=cohort.pk membership_id=member.pk %}" aria-label="Edit membership for {{ full_name }}">Edit</a></td>
+                  </tr>
+                {% endwith %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p>No fellows are on the roster yet.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}
