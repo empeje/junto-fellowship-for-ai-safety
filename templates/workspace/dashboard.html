@@ -2,8 +2,11 @@
 {% block title %}Workspace{% endblock %}
 {% block content %}
   <h1>Workspace</h1>
-  {% if perms.core.add_cohort %}
-    <p><a class="button" href="{% url 'core:cohort_create' %}">Create cohort</a></p>
+  {% if perms.core.add_cohort or cohorts %}
+    <p class="actions">
+      {% if perms.core.add_cohort %}<a class="button" href="{% url 'core:cohort_create' %}">Create cohort</a>{% endif %}
+      {% if cohorts %}<a class="button secondary" href="{% url 'library:index' %}">Project library</a>{% endif %}
+    </p>
   {% endif %}
   <h2>Your groups</h2>
   <ul>

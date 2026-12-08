@@ -17,7 +17,7 @@ Open [the local workspace](http://127.0.0.1:8000/app/) with a demo account and t
 
 - **Organizer** `demo.organizer` can open **Demo cohort → Match groups**, preview a group from submitted availability, and see why an unplaced participant needs a follow-up.
 - **Facilitator** `demo.facilitator` can open **Methods Junto → Weekly sessions**, then review the agenda and role assignments or generate any missing sessions.
-- **Fellow** `demo.fellow` can update their availability from the cohort page or enter a commitment and a weekly check-in from a session.
+- **Fellow** `demo.fellow` can update availability, enter a commitment, or visit **Project library** to read the previous cohort’s handoff and leave a reuse note. Create a new handoff to try drafting privately and opting in to sharing.
 
 For a fresh development workspace, use `manage.py migrate`, `manage.py createsuperuser`, and `manage.py runserver` with the default settings. Use Django admin at `/app/admin/` to create real accounts and grant organizers the **Can add cohort** permission.
 

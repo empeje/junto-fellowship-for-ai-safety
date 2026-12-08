@@ -7,6 +7,7 @@ from django.test import Client, TestCase
 from django.urls import reverse
 
 from core.models import Cohort, Group, Membership
+from library.models import Project
 from weekly.models import Commitment, Session
 
 
@@ -112,3 +113,49 @@ class WorkspaceFlowTests(TestCase):
     def test_demo_seed_refuses_to_run_with_ordinary_settings(self):
         with self.assertRaisesMessage(CommandError, "--settings=junto.demo"):
             call_command("seed_demo")
+
+    def test_handoff_moves_from_private_draft_to_cross_cohort_reuse_and_back(self):
+        self.client = Client(enforce_csrf_checks=True)
+        prior_cohort = Cohort.objects.create(name="Prior", start_date=date(2026, 9, 7))
+        Membership.objects.create(cohort=prior_cohort, user=self.blake)
+        library_url = reverse("library:index")
+        self.sign_in(self.blake)
+        self.assertContains(self.client.get(reverse("core:dashboard")), f'href="{library_url}"')
+
+        title = "Model card evaluation checklist"
+        self.post(reverse("library:create"), {
+            "cohort": prior_cohort.pk,
+            "title": title,
+            "audience": "Evaluation readers",
+            "outcome": "Checklist scripted from public disclosures.",
+            "artifact": "checklist.md",
+            "instructions": "Apply the questions to one model card.",
+            "reuse_terms": "CC BY 4.0",
+        })
+        project = Project.objects.get(title=title, author=self.blake)
+        detail_url = reverse("library:detail", args=[project.pk])
+        self.assert_private(self.client.get(detail_url))
+
+        self.sign_in(self.casey)
+        self.assertEqual(self.client.get(detail_url).status_code, 404)
+        self.assertNotContains(self.client.get(library_url), title)
+
+        self.sign_in(self.blake)
+        share = reverse("library:share", args=[project.pk])
+        self.assertRedirects(self.post(share, {"has_permission": "on"}), detail_url)
+
+        self.sign_in(self.casey)
+        self.assertContains(self.client.get(library_url, {"q": "evaluation checklist"}), title)
+        download = self.client.get(reverse("library:download", args=[project.pk]))
+        self.assertContains(download, f"# {title}")
+        self.assert_private(download)
+        result = "Two checklist questions helped us identify missing model card details."
+        self.assertRedirects(self.post(reverse("library:reuse", args=[project.pk]), {"note": result}), detail_url)
+
+        self.sign_in(self.blake)
+        self.assertContains(self.client.get(detail_url), result)
+        self.assertRedirects(self.post(reverse("library:withdraw", args=[project.pk])), detail_url)
+
+        self.sign_in(self.casey)
+        self.assertEqual(self.client.get(detail_url).status_code, 404)
+        self.assertEqual(self.client.get(reverse("library:download", args=[project.pk])).status_code, 404)

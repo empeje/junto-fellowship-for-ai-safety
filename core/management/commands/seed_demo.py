@@ -8,6 +8,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from core.models import Cohort, Group, Membership
+from library.models import Project
 from matching.models import Availability
 from weekly.models import Commitment, Session
 from weekly.services import generate_sessions
@@ -74,6 +75,26 @@ class Command(BaseCommand):
         Commitment.objects.get_or_create(
             session=first_session, user=accounts["fellow"],
             defaults={"next_step": "Try the draft checklist on one public model card."},
+        )
+
+        prior_cohort, _ = Cohort.objects.get_or_create(
+            name="Demo prior cohort",
+            defaults={"start_date": first_monday - timedelta(weeks=13), "status": Cohort.Status.COMPLETED},
+        )
+        Membership.objects.get_or_create(cohort=prior_cohort, user=accounts["peer"])
+        Project.objects.get_or_create(
+            cohort=prior_cohort, author=accounts["peer"], title="Model card review checklist",
+            defaults={
+                "audience": "People reviewing a model card for the first time.",
+                "outcome": "A repeatable way to document missing evaluation details.",
+                "artifact": "model-card-checklist.md",
+                "instructions": "Choose a public model card and record which evaluations it reports.",
+                "evidence": "The fictional peer group tried it on one example and refined what counts as a clear limitation.",
+                "limitations": "A missing evaluation in a model card does not show that it was never performed.",
+                "next_step": "Try it with several cards and note which questions are ambiguous.",
+                "reuse_terms": "Fictional example for demonstration, available to adapt.",
+                "shared_at": timezone.now(),
+            },
         )
         self.stdout.write("Demo accounts include demo.organizer, demo.facilitator, and demo.fellow.")
         self.stdout.write(f"Local demo password: {password}")
