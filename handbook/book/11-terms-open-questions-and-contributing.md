@@ -8,7 +8,7 @@ The decisions below are not yet made. Each one is listed here so that it is visi
 - **Dates and time zone:** *To be decided*.
 - **Cost, and whether the fellowship is free:** *To be decided*.
 - **Eligibility:** *To be decided*.
-- **Application process:** *To be decided*.
+- **Application process:** applicants submit a draft three-month plan (see chapter 8); the rest is *To be decided*.
 - **Selection criteria:** *To be decided*.
 - **Languages in which the fellowship is run:** *To be decided*.
 - **How the first cohort is announced:** *To be decided*.

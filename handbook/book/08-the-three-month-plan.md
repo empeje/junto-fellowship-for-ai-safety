@@ -1,10 +1,19 @@
 # The Three-Month Plan
 
-## What you are building
+## What a project is
 
-Over the fellowship you will write and run one project of your own. It should be small enough to finish in twelve weeks and useful enough that someone else would notice if it were not done. The plan is the document that makes this possible. It says what you will produce, how you will know it is good, and what you will do each week to get there.
+In this Junto, a project is one short piece of work of your own that you can finish in three months. You bring it to the group before the fellowship starts: you describe it in your application, as a draft plan, and the fellowship is built around carrying it out. You do not arrive empty-handed and pick a project in week one.
 
-A plan is not paperwork for its own sake. Many people who work on self-directed projects do not stall because they lack ability. They stall because the goal was vague, so there was never a clear next step. A good plan removes that problem.
+A project does not have to be research. Anything that fits three months and that you can show was done counts. For example:
+
+- Getting accepted into an AI safety fellowship or program within the three months.
+- Writing a paper, or a literature review, and sharing it.
+- Publishing a few blog posts on one AI safety topic.
+- Building a small tool, running a reading group, or producing a short explainer series.
+
+What matters is the fit. A project that needs a year is too big, however good it is. A project with no clear end is not yet a project.
+
+The plan is the document that makes the project work. It says what you will produce, how you will know it is good, and what you will do each week to get there. Many people who work on self-directed projects do not stall because they lack ability. They stall because the goal was vague, so there was never a clear next step. A good plan removes that problem.
 
 ## The SMART test
 
@@ -49,11 +58,15 @@ The four plans below are illustrations of the level of detail to aim for. They a
 
 **Content or outreach.** A participant produces four short explainers on one safety concept for undergraduates. Deliverable: four published episodes of about five minutes each. Measure: written feedback from three teachers who have reviewed the scripts. Milestones: script for episode one (week 2), recording (week 4), publication of episode one (week 5), then one episode every two weeks. Risk: equipment and time, so the response is to make episodes audio-only. First needs: an editor, a teacher willing to review scripts, a hosting place.
 
-## Reviews in weeks 1 to 4
+## How plans are reviewed
 
-In the first four weeks, each plan is reviewed by a small group of two or three members, with one facilitator. Each review takes about thirty minutes and asks four questions. Is the goal SMART? Is the week-12 deliverable concrete? Are the first three needs realistic? Is there a risk you have not named?
+Your plan is reviewed twice before the building phase starts.
 
-The reviewer writes short answers in the plan. You revise within a week and mark the plan as reviewed. The review is about the plan, not about you. The aim is for every plan to be locked by the end of week 4. The exact review format is *To be decided*.
+**At application.** You submit a draft plan with your application. It is read as part of the application, mainly to check that the project is clear and could plausibly be finished in three months.
+
+**In weeks 1 to 4.** Once the fellowship starts, the plan is checked rigorously against the three-month limit. Each plan is reviewed by a small group of two or three members, with one facilitator. Each review takes about thirty minutes and asks five questions. Does the project fit three months with the hours you actually have? Is the goal SMART? Is the week-12 deliverable concrete? Are the first three needs realistic? Is there a risk you have not named?
+
+The reviewer writes short answers in the plan. If the project does not fit, the group helps you cut it down until it does; most plans get smaller in this step. You revise within a week and mark the plan as reviewed. The review is about the plan, not about you. The aim is for every plan to be locked by the end of week 4. The exact review format is *To be decided*.
 
 ## Revising your plan
 
@@ -69,4 +82,4 @@ When a project stops, do three things. Tell your facilitator within one week. Wr
 
 ## Acceptance criteria
 
-The criteria for accepting applicants into the fellowship are *To be decided*. This chapter describes what participants do once they are in. It does not promise that any plan will be accepted, and it does not set a standard that applicants must meet in advance.
+The full criteria for accepting applicants into the fellowship are *To be decided*. What is settled is that every applicant brings a draft three-month plan, as described above. This chapter does not promise that any plan will be accepted.
