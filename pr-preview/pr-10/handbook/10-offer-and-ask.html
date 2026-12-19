@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap" />
+  <title>The Offer and Ask Board · Junto Fellowship for AI Safety</title>
+  <style>
+:root {
+  --paper:#f7f1e3; --card:#fbf7ec; --ink:#231f1a; --night:#1c1713; --muted:#6a5f52; --accent:#6e2a1a; --ember:#d9925f;
+  --hairline:rgba(35,31,26,.14); --hairline-strong:rgba(35,31,26,.26);
+  --serif:"Newsreader", Georgia, "Times New Roman", serif; --sans:"Inter", system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", monospace; --gutter:clamp(20px, 4vw, 48px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--sans); font-size: 1.0625rem; background: var(--paper); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(110,42,26,.18); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+main.wrap { padding-top: 56px; }
+header { background: var(--night); color: var(--paper); }
+header .bar { max-width: 1200px; margin: 0 auto; padding: 22px var(--gutter); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; }
+.brand { display: inline-flex; align-items: center; gap: .55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; color: var(--paper); text-decoration: none; }
+.brand .ornament { color: var(--ember); line-height: 1; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.site-nav a { color: rgba(244,236,216,.7); text-decoration: none; transition: color .25s; }
+.site-nav a:hover { color: var(--paper); }
+.cover { padding: 32px 0 24px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.eyebrow::before { content: "\2767"; font-family: var(--serif); letter-spacing: 0; margin-right: .6em; }
+h1, h2, h3, h4 { font-family: var(--serif); letter-spacing: -.015em; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 300; line-height: 1.06; margin: 0 0 24px; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 360; margin: 56px 0 16px; padding-top: 20px; border-top: 1px solid var(--hairline-strong); }
+h3 { font-size: 1.3rem; font-weight: 420; margin: 32px 0 10px; }
+h4 { font-size: 1.1rem; font-weight: 450; margin: 24px 0 8px; }
+p { margin: 0 0 18px; }
+ul, ol { margin: 0 0 18px; padding-left: 24px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--accent); }
+blockquote { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--accent); font-family: var(--serif); font-size: 1.15rem; color: var(--muted); font-style: italic; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--card); border: 1px solid var(--hairline); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--card); border: 1px solid var(--hairline); padding: 14px 16px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; }
+table { display: block; overflow-x: auto; max-width: 100%; width: 100%; border-collapse: collapse; margin: 24px 0; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); border-bottom-color: var(--hairline-strong); }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0; }
+.toc h2 { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.toc ol { list-style: none; padding: 0; counter-reset: ch; border-top: 1px solid var(--hairline-strong); }
+.toc li { counter-increment: ch; margin: 0; border-bottom: 1px solid var(--hairline); }
+.toc li a { display: flex; gap: 20px; align-items: baseline; padding: 16px 0; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); text-decoration: none; transition: color .25s; }
+.toc li a::before { content: counter(ch, decimal-leading-zero); font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--accent); min-width: 2em; }
+.toc li a:hover { color: var(--accent); }
+.status { font-size: .9rem; color: var(--muted); border-left: 2px solid var(--ember); padding: 4px 0 4px 16px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin: 56px 0 0; padding: 24px 0; border-top: 1px solid var(--hairline-strong); font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.pager a { text-decoration: none; }
+.comments { padding-top: 40px; }
+.comments h2 { border-top: 0; padding-top: 0; margin-top: 0; }
+.comments .note { font-size: .85rem; color: var(--muted); }
+.comic { margin: 0 0 40px; }
+.comic img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); background: var(--paper); }
+.improve { margin: 48px 0 0; padding: 18px 20px; background: var(--card); border: 1px solid var(--hairline); font-size: .92rem; color: var(--muted); }
+.improve p { margin: 0; }
+.improve a { font-weight: 600; }
+footer { margin-top: 56px; background: var(--night); color: rgba(244,236,216,.65); font-size: .85rem; padding: 40px 0 56px; }
+footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,.16); color: var(--paper); }
+@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="../"><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../#about">About</a>
+      <a href="../#how">How it works</a>
+      <a href="../#format">Format</a>
+      <a href="../handbook/">Handbook</a>
+      <a href="../handbook/10-offer-and-ask.html">Offer and Ask</a>
+      <a href="../#interest">Apply</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<h1>The Offer and Ask Board</h1>
+<figure class="comic"><img src="comics/10-offer-and-ask.svg" alt="Three-panel engraved comic strip for this chapter" loading="lazy"></figure>
+<h2>Purpose</h2>
+<p>Most support systems run one way. A few people carry the load, and everyone else takes. The Offer and Ask board is designed to make support two-way and visible. Every member, and anyone in the wider community, can post what they can offer and what they are looking for. Over time, you should see more offers than asks from many people, and you should be able to see who is giving as well as who is receiving.</p>
+<p>Giving is not a favour you do only when you have spare time. It is part of the fellowship. A short review of someone's draft, one introduction, or a single reply to a question counts.</p>
+<h2>The platform</h2>
+<p>The platform for the board is <em>To be decided</em>. Options under consideration include Discord, Slack, Matrix, or a forum. Whichever is chosen, the board will be a dedicated channel or category, separate from general discussion, so that posts stay findable.</p>
+<h2>Post format</h2>
+<p>Each post covers one offer or one ask. Do not combine several requests in one post. Use the template below, copy it, and fill in every field. Write "none" or "not applicable" rather than leaving a field blank.</p>
+<pre><code>Name or handle:
+Offer or Ask:
+Category:
+What exactly:
+Time commitment:
+Time zone:
+How to reach:
+Expires:
+</code></pre>
+<p>Field notes:</p>
+<ul>
+<li><strong>Name or handle.</strong> The name or handle you use in the community. Do not use your legal name unless you want to.</li>
+<li><strong>Offer or Ask.</strong> Write one word: Offer or Ask.</li>
+<li><strong>Category.</strong> Choose one category from the list below.</li>
+<li><strong>What exactly.</strong> Describe the specific help. "Advice on writing" is too vague. "Read up to 1,500 words and return written comments within one week" is specific.</li>
+<li><strong>Time commitment.</strong> How much time, and in what form. For example, "about two hours, once."</li>
+<li><strong>Time zone.</strong> Your time zone, so people can judge when you are available.</li>
+<li><strong>How to reach.</strong> A handle, a thread reply, or a channel. Never put a personal email address, phone number, or home address in a public post.</li>
+<li><strong>Expires.</strong> A date after which the post is closed. Thirty days is a sensible default.</li>
+</ul>
+<h2>Categories</h2>
+<p>Use one of these ten categories:</p>
+<ol>
+<li>Feedback on writing</li>
+<li>Technical help</li>
+<li>Introductions</li>
+<li>Grant or application review</li>
+<li>Funding leads</li>
+<li>Job or contract leads</li>
+<li>Talks and events</li>
+<li>Mentorship</li>
+<li>Tools and resources</li>
+<li>Space and collaboration</li>
+</ol>
+<h2>Good and bad examples</h2>
+<p>A good offer:</p>
+<blockquote>
+<p>Name or handle: example-reader
+Offer or Ask: Offer
+Category: Feedback on writing
+What exactly: Read a draft of up to 1,500 words and return written comments on structure and clarity within one week.
+Time commitment: About two hours per piece, up to two pieces per month.
+Time zone: UTC+1, weekday evenings.
+How to reach: Reply in this thread.
+Expires: 30 days from posting.</p>
+</blockquote>
+<p>A good ask:</p>
+<blockquote>
+<p>Name or handle: example-applicant
+Offer or Ask: Ask
+Category: Introductions
+What exactly: An introduction to someone who has sat on a review panel for an AI safety grant, for a 20-minute call about how proposals were judged.
+Time commitment: One 20-minute call.
+Time zone: UTC, afternoons.
+How to reach: Reply in this thread, or message me in the channel.
+Expires: 21 days from posting.</p>
+</blockquote>
+<p>Two bad examples, and why they fail:</p>
+<ul>
+<li>"Need help with AI safety, anyone?" This is vague. Nobody knows what is wanted or how much time it takes, so nobody can respond usefully.</li>
+<li>"Selling my prompt engineering course, 50 percent off, message me for the link." This is a sale without disclosure of the price structure or the seller's interest, and it asks people to move to private messages. It breaks the norms below.</li>
+</ul>
+<h2>Norms</h2>
+<p>These norms apply to everyone who posts or replies.</p>
+<ul>
+<li><strong>Give before you ask where you can.</strong> If you have something useful to offer, post it. Replying to an ask counts as giving.</li>
+<li><strong>Be specific.</strong> Say what, how much, and when. Vague posts get vague answers.</li>
+<li><strong>No private data in public posts.</strong> Do not share personal email addresses, phone numbers, health details, immigration status, financial details, or information about other people without their consent.</li>
+<li><strong>No spam.</strong> One post per offer or ask. No repeat posts, no mass tagging, no unrelated links.</li>
+<li><strong>No selling courses without disclosure.</strong> If you charge for something, say so in the post, state the price, and say who benefits. Free and paid offers must be clearly labelled.</li>
+<li><strong>Reply or close your post.</strong> When someone responds, reply. When your need is met, or the offer is no longer available, close the post or mark it resolved.</li>
+</ul>
+<h2>Moderation</h2>
+<p>The board is moderated by a rotating moderator. The rotation follows the same schedule as the facilitators, so that moderation and facilitation share one set of responsibilities. The exact rotation length and handover method are <em>To be decided</em>.</p>
+<p>The moderator's job is to check new posts within two working days, ask for clarity where a post is vague, remove spam or private data, close expired posts, and nudge posters who have not replied. The moderator does not judge whether an offer is worth taking up or whether an ask is deserving. Those decisions belong to the people involved.</p>
+<p>Anyone can flag a post for the moderator. Disputes that the moderator cannot settle go to the facilitators.</p>
+<h2>Tracking outcomes</h2>
+<p>Many people who change careers into AI safety eventually need income, warm introductions, and a clear signal they can point to. A course certificate rarely answers a rejection that says "lack of context". A finished project and a trusted introduction often do. The fellowship tracks whether that happens, so that it can learn what works and show an honest record to future applicants, funders, and partners.</p>
+<p>This is measurement, not an incentive. Financial rewards are not the core of the fellowship, and tracking outcomes does not mean the fellowship pays stipends or promises jobs, contracts, or grants. A fellow who reports no outcome has not failed.</p>
+<h3>What we count</h3>
+<p>Three outcomes are counted:</p>
+<ul>
+<li><strong>Paid role.</strong> Employment, full or part time, including paid internships and paid fellowships.</li>
+<li><strong>Contract.</strong> Paid freelance, consulting, or contract work, of any length.</li>
+<li><strong>Follow-on funding.</strong> A grant, award, prize, or other funding to continue the work.</li>
+</ul>
+<p>An outcome is counted only if it came from the fellowship. That means it arose from a fellow's three-month project (see chapter 8), from an exchange on the Offer and Ask board, or from an introduction made through another member or facilitator. The fellow says how strong the link is:</p>
+<ul>
+<li><strong>Direct.</strong> The project or introduction led to the outcome. For example, an introduction from the board led to a contract.</li>
+<li><strong>Contributing.</strong> It helped, but was not the main cause. For example, the project was used as a work sample in an application.</li>
+</ul>
+<p>Outcomes with no link to the fellowship are not counted.</p>
+<p>The fellowship also counts three earlier signals, because paid outcomes can take months to appear:</p>
+<ul>
+<li>Introductions made through the board.</li>
+<li>Asks in the "Job or contract leads" and "Funding leads" categories that were marked resolved.</li>
+<li>Projects that ended with a public piece of work someone else can read, use, or cite.</li>
+</ul>
+<h3>How outcomes are recorded</h3>
+<p>Each fellow is asked to fill in a short, private outcome record at the end of week twelve, and again three, six, and twelve months after the fellowship ends. Filling it in is voluntary, and "none yet" is a valid answer. When you close a board post that led somewhere, you can say so in your record. Do not describe the outcome in the public post.</p>
+<pre><code>Cohort:
+Source: Project / Offer and Ask / Introduction / Other fellowship contact
+Outcome: Paid role / Contract / Follow-on funding / None yet
+Link to the fellowship: Direct / Contributing
+Reported at: End of fellowship / 3 months / 6 months / 12 months
+Consent to publish: Aggregate only / Anonymised story / Named story
+</code></pre>
+<p>The record does not ask for an employer name, salary, contract value, or grant amount. Add them only if you choose a named story and want them included.</p>
+<h3>Privacy</h3>
+<p>Outcome records hold personal and financial information, so they follow stricter rules than the rest of the fellowship.</p>
+<ul>
+<li><strong>Records stay private.</strong> Only the facilitators responsible for the outcome report can read them. Records are never posted on the board, in the repository, or in any public issue or pull request.</li>
+<li><strong>Aggregate by default.</strong> Published figures are counts across a cohort. Any group smaller than five people is reported as "fewer than five", so that no one can be identified.</li>
+<li><strong>Stories need consent.</strong> An individual story is published only if the fellow chose "Anonymised story" or "Named story", and only after they have approved the final wording.</li>
+<li><strong>Other people are protected too.</strong> A record must not name the person who made an introduction, or the employer or funder, unless they have also agreed.</li>
+<li><strong>You can withdraw.</strong> A fellow can ask for their record to be removed at any time. It is then left out of every later report.</li>
+</ul>
+<h3>Outcome reports</h3>
+<p>After each follow-up round, the fellowship publishes a short outcome report. It states:</p>
+<ul>
+<li>how many fellows were in the cohort and how many returned a record;</li>
+<li>the number of paid roles, contracts, and follow-on funding awards, each split into direct and contributing;</li>
+<li>the earlier signals listed above;</li>
+<li>any consented stories.</li>
+</ul>
+<p>The report says plainly that the figures are self-reported and not independently verified, and it shows non-responses and "none yet" answers rather than leaving them out. Where the reports are published, who keeps the records, and the exact follow-up dates are <em>To be decided</em>.</p><aside class="improve"><p>Improve this chapter. <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues/new?template=handbook-feedback.yml&labels=handbook&amp;title=%5BHandbook%3A%20The%20Offer%20and%20Ask%20Board%5D%20">Suggest a change</a> or <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p></aside><div class="pager"><span><a href="09-accountability-and-shared-resources.html">&larr; Accountability and Shared Resources</a></span><span><a href="11-terms-open-questions-and-contributing.html">Terms, Open Questions and Contributing &rarr;</a></span></div>
+</main>
+<section class="wrap comments" aria-label="Comments">
+  <h2>Comments</h2>
+  <p class="note">Discuss this page with GitHub. You need a GitHub account to comment.</p>
+  <script src="https://giscus.app/client.js"
+          data-repo="empeje/junto-fellowship-for-ai-safety"
+          data-repo-id="R_kgDOWGAKfw"
+          data-category="General"
+          data-category-id="DIC_kwDOWGAKf84DMmns"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="light"
+          data-lang="en"
+          crossorigin="anonymous"
+          async></script>
+</section>
+
+<footer>
+  <div class="wrap">Junto Fellowship for AI Safety · Handbook draft · Built from Markdown in <code>handbook/book/</code>.</div>
+</footer>
+</body>
+</html>
