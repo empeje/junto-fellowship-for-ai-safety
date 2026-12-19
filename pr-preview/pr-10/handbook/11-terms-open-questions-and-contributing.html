@@ -25,9 +25,11 @@ header { background: var(--night); color: var(--paper); }
 header .bar { max-width: 1200px; margin: 0 auto; padding: 22px var(--gutter); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; }
 .brand { display: inline-flex; align-items: center; gap: .55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; color: var(--paper); text-decoration: none; }
 .brand .ornament { color: var(--ember); line-height: 1; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
 .site-nav a { color: rgba(244,236,216,.7); text-decoration: none; transition: color .25s; }
 .site-nav a:hover { color: var(--paper); }
+.site-nav .nav-cta { color: var(--paper); border: 1px solid rgba(244,236,216,.18); border-radius: 999px; padding: .55em 1.1em; transition: background .25s, color .25s, border-color .25s; }
+.site-nav .nav-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
 .cover { padding: 32px 0 24px; }
 .eyebrow { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
 .eyebrow::before { content: "\2767"; font-family: var(--serif); letter-spacing: 0; margin-right: .6em; }
@@ -70,7 +72,7 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0; }
 .improve a { font-weight: 600; }
 footer { margin-top: 56px; background: var(--night); color: rgba(244,236,216,.65); font-size: .85rem; padding: 40px 0 56px; }
 footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,.16); color: var(--paper); }
-@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } }
+@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } .site-nav { gap: 6px 14px; font-size: .68rem; letter-spacing: .08em; } }
 </style>
 </head>
 <body>
@@ -78,12 +80,10 @@ footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,
   <div class="bar">
     <a class="brand" href="../"><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
     <nav class="site-nav" aria-label="Site">
-      <a href="../#about">About</a>
+      <a href="../#who">Who it's for</a>
       <a href="../#how">How it works</a>
-      <a href="../#format">Format</a>
       <a href="../handbook/">Handbook</a>
-      <a href="../handbook/10-offer-and-ask.html">Offer and Ask</a>
-      <a href="../#interest">Apply</a>
+      <a class="nav-cta" href="../#interest">Apply</a>
     </nav>
   </div>
 </header>
@@ -117,7 +117,7 @@ footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,
 <li>How should a finished project be shown to others, and what counts as finished?</li>
 <li>How can people with limited time, unreliable internet, or limited English take part fully?</li>
 <li>Does the Offer and Ask board get more offers than asks over time? If not, why not?</li>
-<li>Do projects and Offer and Ask introductions turn into paid roles, contracts, or follow-on funding, and how long does that take? (See chapter 10.)</li>
+<li>Do projects and Offer and Ask introductions turn into paid roles, contracts, or follow-on funding, and how long does that take? (See chapter 12.)</li>
 <li>Which parts of this handbook were unclear, wrong, or unhelpful, and what should be kept or dropped?</li>
 </ol>
 <p>Record answers in the shared handbook so that the next cohort starts from them.</p>
@@ -134,7 +134,7 @@ footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,
 <li><strong>Translations,</strong> once the language decisions in this chapter have been made.</li>
 </ul>
 <h3>What stays with the founder</h3>
-<p>Some decisions are not open to a general vote through the repository. The founder keeps the final say on the direction of the fellowship, on the final wording of the decisions listed in this chapter, on acceptance of applicants, and on the name and branding of the fellowship. Proposals in these areas are welcome, and they will be read and answered, but the founder makes the call.</p><aside class="improve"><p>Improve this chapter. <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues/new?template=handbook-feedback.yml&labels=handbook&amp;title=%5BHandbook%3A%20Terms%2C%20Open%20Questions%20and%20Contributing%5D%20">Suggest a change</a> or <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p></aside><div class="pager"><span><a href="10-offer-and-ask.html">&larr; The Offer and Ask Board</a></span><span><span></span></span></div>
+<p>Some decisions are not open to a general vote through the repository. The founder keeps the final say on the direction of the fellowship, on the final wording of the decisions listed in this chapter, on acceptance of applicants, and on the name and branding of the fellowship. Proposals in these areas are welcome, and they will be read and answered, but the founder makes the call.</p><aside class="improve"><p>Improve this chapter. <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues/new?template=handbook-feedback.yml&labels=handbook&amp;title=%5BHandbook%3A%20Terms%2C%20Open%20Questions%20and%20Contributing%5D%20">Suggest a change</a> or <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p></aside><div class="pager"><span><a href="10-offer-and-ask.html">&larr; The Offer and Ask Board</a></span><span><a href="12-measuring-outcomes.html">Measuring Outcomes &rarr;</a></span></div>
 </main>
 <section class="wrap comments" aria-label="Comments">
   <h2>Comments</h2>

@@ -25,9 +25,11 @@ header { background: var(--night); color: var(--paper); }
 header .bar { max-width: 1200px; margin: 0 auto; padding: 22px var(--gutter); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; }
 .brand { display: inline-flex; align-items: center; gap: .55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; color: var(--paper); text-decoration: none; }
 .brand .ornament { color: var(--ember); line-height: 1; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
 .site-nav a { color: rgba(244,236,216,.7); text-decoration: none; transition: color .25s; }
 .site-nav a:hover { color: var(--paper); }
+.site-nav .nav-cta { color: var(--paper); border: 1px solid rgba(244,236,216,.18); border-radius: 999px; padding: .55em 1.1em; transition: background .25s, color .25s, border-color .25s; }
+.site-nav .nav-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
 .cover { padding: 32px 0 24px; }
 .eyebrow { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
 .eyebrow::before { content: "\2767"; font-family: var(--serif); letter-spacing: 0; margin-right: .6em; }
@@ -70,7 +72,7 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0; }
 .improve a { font-weight: 600; }
 footer { margin-top: 56px; background: var(--night); color: rgba(244,236,216,.65); font-size: .85rem; padding: 40px 0 56px; }
 footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,.16); color: var(--paper); }
-@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } }
+@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } .site-nav { gap: 6px 14px; font-size: .68rem; letter-spacing: .08em; } }
 </style>
 </head>
 <body>
@@ -78,12 +80,10 @@ footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,
   <div class="bar">
     <a class="brand" href="../"><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
     <nav class="site-nav" aria-label="Site">
-      <a href="../#about">About</a>
+      <a href="../#who">Who it's for</a>
       <a href="../#how">How it works</a>
-      <a href="../#format">Format</a>
       <a href="../handbook/">Handbook</a>
-      <a href="../handbook/10-offer-and-ask.html">Offer and Ask</a>
-      <a href="../#interest">Apply</a>
+      <a class="nav-cta" href="../#interest">Apply</a>
     </nav>
   </div>
 </header>
@@ -173,56 +173,8 @@ Expires: 21 days from posting.</p>
 <p>The board is moderated by a rotating moderator. The rotation follows the same schedule as the facilitators, so that moderation and facilitation share one set of responsibilities. The exact rotation length and handover method are <em>To be decided</em>.</p>
 <p>The moderator's job is to check new posts within two working days, ask for clarity where a post is vague, remove spam or private data, close expired posts, and nudge posters who have not replied. The moderator does not judge whether an offer is worth taking up or whether an ask is deserving. Those decisions belong to the people involved.</p>
 <p>Anyone can flag a post for the moderator. Disputes that the moderator cannot settle go to the facilitators.</p>
-<h2>Tracking outcomes</h2>
-<p>Many people who change careers into AI safety eventually need income, warm introductions, and a clear signal they can point to. A course certificate rarely answers a rejection that says "lack of context". A finished project and a trusted introduction often do. The fellowship tracks whether that happens, so that it can learn what works and show an honest record to future applicants, funders, and partners.</p>
-<p>This is measurement, not an incentive. Financial rewards are not the core of the fellowship, and tracking outcomes does not mean the fellowship pays stipends or promises jobs, contracts, or grants. A fellow who reports no outcome has not failed.</p>
-<h3>What we count</h3>
-<p>Three outcomes are counted:</p>
-<ul>
-<li><strong>Paid role.</strong> Employment, full or part time, including paid internships and paid fellowships.</li>
-<li><strong>Contract.</strong> Paid freelance, consulting, or contract work, of any length.</li>
-<li><strong>Follow-on funding.</strong> A grant, award, prize, or other funding to continue the work.</li>
-</ul>
-<p>An outcome is counted only if it came from the fellowship. That means it arose from a fellow's three-month project (see chapter 8), from an exchange on the Offer and Ask board, or from an introduction made through another member or facilitator. The fellow says how strong the link is:</p>
-<ul>
-<li><strong>Direct.</strong> The project or introduction led to the outcome. For example, an introduction from the board led to a contract.</li>
-<li><strong>Contributing.</strong> It helped, but was not the main cause. For example, the project was used as a work sample in an application.</li>
-</ul>
-<p>Outcomes with no link to the fellowship are not counted.</p>
-<p>The fellowship also counts three earlier signals, because paid outcomes can take months to appear:</p>
-<ul>
-<li>Introductions made through the board.</li>
-<li>Asks in the "Job or contract leads" and "Funding leads" categories that were marked resolved.</li>
-<li>Projects that ended with a public piece of work someone else can read, use, or cite.</li>
-</ul>
-<h3>How outcomes are recorded</h3>
-<p>Each fellow is asked to fill in a short, private outcome record at the end of week twelve, and again three, six, and twelve months after the fellowship ends. Filling it in is voluntary, and "none yet" is a valid answer. When you close a board post that led somewhere, you can say so in your record. Do not describe the outcome in the public post.</p>
-<pre><code>Cohort:
-Source: Project / Offer and Ask / Introduction / Other fellowship contact
-Outcome: Paid role / Contract / Follow-on funding / None yet
-Link to the fellowship: Direct / Contributing
-Reported at: End of fellowship / 3 months / 6 months / 12 months
-Consent to publish: Aggregate only / Anonymised story / Named story
-</code></pre>
-<p>The record does not ask for an employer name, salary, contract value, or grant amount. Add them only if you choose a named story and want them included.</p>
-<h3>Privacy</h3>
-<p>Outcome records hold personal and financial information, so they follow stricter rules than the rest of the fellowship.</p>
-<ul>
-<li><strong>Records stay private.</strong> Only the facilitators responsible for the outcome report can read them. Records are never posted on the board, in the repository, or in any public issue or pull request.</li>
-<li><strong>Aggregate by default.</strong> Published figures are counts across a cohort. Any group smaller than five people is reported as "fewer than five", so that no one can be identified.</li>
-<li><strong>Stories need consent.</strong> An individual story is published only if the fellow chose "Anonymised story" or "Named story", and only after they have approved the final wording.</li>
-<li><strong>Other people are protected too.</strong> A record must not name the person who made an introduction, or the employer or funder, unless they have also agreed.</li>
-<li><strong>You can withdraw.</strong> A fellow can ask for their record to be removed at any time. It is then left out of every later report.</li>
-</ul>
-<h3>Outcome reports</h3>
-<p>After each follow-up round, the fellowship publishes a short outcome report. It states:</p>
-<ul>
-<li>how many fellows were in the cohort and how many returned a record;</li>
-<li>the number of paid roles, contracts, and follow-on funding awards, each split into direct and contributing;</li>
-<li>the earlier signals listed above;</li>
-<li>any consented stories.</li>
-</ul>
-<p>The report says plainly that the figures are self-reported and not independently verified, and it shows non-responses and "none yet" answers rather than leaving them out. Where the reports are published, who keeps the records, and the exact follow-up dates are <em>To be decided</em>.</p><aside class="improve"><p>Improve this chapter. <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues/new?template=handbook-feedback.yml&labels=handbook&amp;title=%5BHandbook%3A%20The%20Offer%20and%20Ask%20Board%5D%20">Suggest a change</a> or <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p></aside><div class="pager"><span><a href="09-accountability-and-shared-resources.html">&larr; Accountability and Shared Resources</a></span><span><a href="11-terms-open-questions-and-contributing.html">Terms, Open Questions and Contributing &rarr;</a></span></div>
+<h2>Outcomes</h2>
+<p>The fellowship tracks whether board exchanges and introductions lead to paid roles, contracts, or follow-on funding. How that is counted, recorded, and kept private is described in chapter 12.</p><aside class="improve"><p>Improve this chapter. <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues/new?template=handbook-feedback.yml&labels=handbook&amp;title=%5BHandbook%3A%20The%20Offer%20and%20Ask%20Board%5D%20">Suggest a change</a> or <a href="https://github.com/empeje/junto-fellowship-for-ai-safety/issues?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p></aside><div class="pager"><span><a href="09-accountability-and-shared-resources.html">&larr; Accountability and Shared Resources</a></span><span><a href="11-terms-open-questions-and-contributing.html">Terms, Open Questions and Contributing &rarr;</a></span></div>
 </main>
 <section class="wrap comments" aria-label="Comments">
   <h2>Comments</h2>
