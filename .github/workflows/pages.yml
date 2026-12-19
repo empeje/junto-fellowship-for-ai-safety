@@ -1,0 +1,57 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Every run pushes to the gh-pages branch; serialize them so pushes never race.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # GITHUB_TOKEN is read-only for pull requests from forks, so they get no preview.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        if: github.event.action != 'closed'
+        with:
+          python-version: "3.12"
+
+      - name: Build site
+        if: github.event.action != 'closed'
+        run: |
+          pip install markdown
+          python tools/build_handbook.py
+          python tools/build_comics.py
+          mkdir _site
+          cp -r index.html favicon.svg .nojekyll handbook _site/
+
+      - name: Deploy site
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          branch: gh-pages
+          clean-exclude: pr-preview/
+          force: false
+
+      - name: Deploy PR preview
+        if: github.event_name == 'pull_request'
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: _site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          qr-code: false
