@@ -42,7 +42,7 @@ jobs:
           python tools/build_handbook.py
           python tools/build_comics.py
           mkdir _site
-          cp -r index.html favicon.svg .nojekyll handbook _site/
+          cp -r index.html favicon.svg hero-lines.svg .nojekyll handbook _site/
 
       - name: Deploy site
         if: github.event_name != 'pull_request'
