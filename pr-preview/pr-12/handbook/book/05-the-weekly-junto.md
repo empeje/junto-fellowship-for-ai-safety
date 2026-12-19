@@ -14,7 +14,7 @@ The facilitator checks the rota, confirms who is presenting, and sets up the sha
 
 ## The session, step by step
 
-### 1. Opening (2 minutes)
+### 1. Opening (5 minutes)
 
 The facilitator states the purpose of the session, names the presenters, and reads the standing query for the week aloud. The facilitator does not summarise anyone's work at this stage.
 
@@ -39,7 +39,7 @@ Presenters work from a prompt card. The card asks four things:
 
 The last line matters most. A presenter who says "I need someone to check whether my survey questions are leading" gets far better critique than one who says "any feedback welcome."
 
-### 4. Critique (25 minutes)
+### 4. Critique (20 minutes)
 
 Critique follows each presentation, in a fixed order. The order keeps the feedback focused and stops the group from jumping straight to fixes.
 
@@ -48,7 +48,7 @@ Critique follows each presentation, in a fixed order. The order keeps the feedba
 3. **Who to talk to.** Suggest a person, a group, or a kind of expert the presenter should contact. This can be inside or outside the fellowship.
 4. **What to try next.** Suggest one concrete next step the presenter could test before the next session.
 
-Each presenter gets about 10 minutes of critique, with the timekeeper keeping an eye on it. The facilitator makes sure every member who wants to speak gets a turn, and that the four steps are followed in order.
+Each presenter gets 10 minutes of critique, straight after their presentation, with the timekeeper keeping an eye on it. The facilitator makes sure every member who wants to speak gets a turn, and that the four steps are followed in order.
 
 ### 5. Standing query (10 minutes)
 
@@ -64,7 +64,7 @@ Every member writes a commitment for the next week. A good commitment is specifi
 
 Each member reads their commitment aloud. The scribe records it verbatim in the shared log, with the member's name and the date. Commitments are written down before the session ends, not after, so there is no room for drift.
 
-### 7. Close (3 minutes)
+### 7. Close (5 minutes)
 
 The facilitator thanks the presenters and the group, reminds members of the next session's facilitator and presenters, and ends on time. The scribe confirms that the log has the commitments and query answers.
 
@@ -72,18 +72,17 @@ The facilitator thanks the presenters and the group, reminds members of the next
 
 | Time | Step | Who leads |
 |---|---|---|
-| 0:00 to 0:02 | Opening and standing query preview | Facilitator |
-| 0:02 to 0:12 | Check-in | Each member, in turn |
-| 0:12 to 0:27 | Presentation 1 (12 minutes) and questions (3 minutes) | Presenter A |
-| 0:27 to 0:35 | Critique of presentation 1 | Group, led by facilitator |
-| 0:35 to 0:50 | Presentation 2 (12 minutes) and questions (3 minutes) | Presenter B |
-| 0:50 to 0:55 | Critique of presentation 2 (part one) | Group |
-| 0:55 to 1:00 | Critique of presentation 2 (part two) | Group |
-| 1:00 to 1:10 | Standing query | Facilitator, scribe records |
-| 1:10 to 1:20 | Commitments | Each member, scribe records |
-| 1:20 to 1:30 | Close | Facilitator |
+| 0:00 to 0:05 | Opening and standing query preview | Facilitator |
+| 0:05 to 0:15 | Check-in | Each member, in turn |
+| 0:15 to 0:30 | Presentation 1 (12 minutes) and questions (3 minutes) | Presenter A |
+| 0:30 to 0:40 | Critique of presentation 1 | Group, led by facilitator |
+| 0:40 to 0:55 | Presentation 2 (12 minutes) and questions (3 minutes) | Presenter B |
+| 0:55 to 1:05 | Critique of presentation 2 | Group, led by facilitator |
+| 1:05 to 1:15 | Standing query | Facilitator, scribe records |
+| 1:15 to 1:25 | Commitments | Each member, scribe records |
+| 1:25 to 1:30 | Close | Facilitator |
 
-The table gives a total of 90 minutes. The critique time is split between the two presenters, so adjust the split if one presenter needs more.
+The table gives a total of 90 minutes and matches the steps above and the allocation in the format chapter. If one presenter needs more critique time, take it from the other presenter's slot, not from the standing query or commitments.
 
 ## Sample session summary (placeholder names)
 
