@@ -44,6 +44,16 @@ jobs:
           mkdir _site
           cp -r index.html favicon.svg hero-lines.svg og-image.png .nojekyll handbook _site/
 
+      # Share-card tags use the production image URL, which 404s until the PR merges. Point
+      # previews at their own copy so unfurls of a preview link show the card.
+      - name: Point share image at the PR preview
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          sed -i "s#https://juntofellowship.org/og-image.png#https://juntofellowship.org/pr-preview/pr-${PR_NUMBER}/og-image.png#g" \
+            _site/index.html _site/handbook/*.html
+
       - name: Deploy site
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
