@@ -309,6 +309,14 @@ STRIPS = [
         (P(ground(), person(70, "gentleman", arm="point"), lantern(170, 60), quill(200, 130)),
          "Anyone may suggest a change to this book."),
     ]),
+    ("12-measuring-outcomes", "Measuring outcomes", [
+        (P(ground(), signpost(150), person(70, "gentleman", arm="point"), bubble(150, 30, "An intro led to a contract")),
+         "Count the roles, contracts, and grants the fellowship led to."),
+        (P(ground(), table(70, 160), person(110, "lady"), letter(150, 100), tally(200, 110, 4)),
+         "Fellows fill in a private record. Only totals are published."),
+        (P(ground(), books(70, 3), person(170, "printer", arm="raised"), check(220, 110)),
+         "Publish an honest report, including the \"none yet\" answers."),
+    ]),
 ]
 
 
