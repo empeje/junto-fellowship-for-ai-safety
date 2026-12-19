@@ -16,7 +16,7 @@ Every week has the same rhythm. You make a commitment, you do the work, and you 
 
 ## Phase one: Scoping (weeks 1 to 4)
 
-You do not choose your project here. You bring it with you: every member applies with a short project they can finish in three months, written up as a draft plan (see chapter 8). The first four weeks are about making sure that plan is right, and that it really fits, before you spend effort on the work.
+You do not choose your project here. You bring it with you: every member applies with a short project they can finish in three months, written up as a draft plan (see chapter 8). The project can be modest, such as finishing a course, running a job search, or reaching out to potential employers. The draft plan is required, but it does not need to be final. The first four weeks are about refining that plan with the group, making sure it is right and that it really fits, before you spend effort on the work. The plan is locked at the end of week four.
 
 In week one, you diagnose. Write down what your project is trying to make or understand, who it is for, and what you already know. Name the parts you do not know yet. A diagnosis is short, usually one or two pages, and it should be comfortable saying "I do not know" in several places.
 
@@ -89,6 +89,8 @@ The fellowship is online and open to people anywhere, so one shared time slot ca
 - **The Americas:** roughly UTC-10 to UTC-2.
 
 When you apply, you give your time zone and the hours in which you can reliably meet. Each group then agrees on one fixed weekly slot and keeps it for the twelve weeks, because a stable slot matters more than a perfect one. If a region has too few applicants to form a group, members are placed in the nearest region whose hours they can manage. The exact regional boundaries may shift with where applicants are, and will be confirmed before the first cohort starts.
+
+Regions keep the hours manageable, but they are not walls. Within those hours, we mix members from neighboring regions as much as we can, so that groups cross-pollinate ideas across regions without anyone giving up a workable meeting time.
 
 ## Session length: To be decided, with a proposal
 
