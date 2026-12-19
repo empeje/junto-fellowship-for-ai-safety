@@ -14,7 +14,7 @@ A project does not have to be research, and it does not have to be ambitious. An
 - Publishing a few blog posts on one AI safety topic.
 - Building a small tool, running a reading group, or producing a short explainer series.
 
-If you are changing careers, you may have solid work experience but no clear idea yet of where you fit in AI safety. That is a good reason to join, not a reason to wait. Pick a low-key project such as one of the first three above. Your draft plan can be rough: weeks 1 to 4 are a scoping phase, and the plan is not locked until the end of week 4 (see "How plans are reviewed" below).
+If you are changing careers, you may have solid work experience but no clear idea yet of where you fit in AI safety. That is a good reason to join, not a reason to wait. Pick a low-key project such as one of the first three above. You still submit a draft plan with your application, but it does not need to be final: weeks 1 to 4 are for refining it with your group, and the plan is locked at the end of week 4 (see "How plans are reviewed" below).
 
 What matters is the fit. A project that needs a year is too big, however good it is. A project with no clear end is not yet a project.
 
