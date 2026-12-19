@@ -50,9 +50,11 @@ header { background: var(--night); color: var(--paper); }
 header .bar { max-width: 1200px; margin: 0 auto; padding: 22px var(--gutter); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; }
 .brand { display: inline-flex; align-items: center; gap: .55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; color: var(--paper); text-decoration: none; }
 .brand .ornament { color: var(--ember); line-height: 1; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
 .site-nav a { color: rgba(244,236,216,.7); text-decoration: none; transition: color .25s; }
 .site-nav a:hover { color: var(--paper); }
+.site-nav .nav-cta { color: var(--paper); border: 1px solid rgba(244,236,216,.18); border-radius: 999px; padding: .55em 1.1em; transition: background .25s, color .25s, border-color .25s; }
+.site-nav .nav-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
 .cover { padding: 32px 0 24px; }
 .eyebrow { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
 .eyebrow::before { content: "\\2767"; font-family: var(--serif); letter-spacing: 0; margin-right: .6em; }
@@ -95,19 +97,17 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0; }
 .improve a { font-weight: 600; }
 footer { margin-top: 56px; background: var(--night); color: rgba(244,236,216,.65); font-size: .85rem; padding: 40px 0 56px; }
 footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,.16); color: var(--paper); }
-@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } }
+@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } .site-nav { gap: 6px 14px; font-size: .68rem; letter-spacing: .08em; } }
 """
 
 HEADER = """<header>
   <div class="bar">
     <a class="brand" href="{site_root}"><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
     <nav class="site-nav" aria-label="Site">
-      <a href="{site_root}#about">About</a>
+      <a href="{site_root}#who">Who it's for</a>
       <a href="{site_root}#how">How it works</a>
-      <a href="{site_root}#format">Format</a>
       <a href="{site_root}handbook/">Handbook</a>
-      <a href="{site_root}handbook/10-offer-and-ask.html">Offer and Ask</a>
-      <a href="{site_root}#interest">Apply</a>
+      <a class="nav-cta" href="{site_root}#interest">Apply</a>
     </nav>
   </div>
 </header>"""

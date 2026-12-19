@@ -72,9 +72,11 @@
     .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: 22px; }
     .brand { display: inline-flex; align-items: center; gap: 0.55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; text-decoration: none; color: var(--paper); }
     .brand .ornament { color: var(--ember); font-size: 1.1em; line-height: 1; }
-    .site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
     .site-nav a { color: rgba(244, 236, 216, 0.7); text-decoration: none; transition: color 0.25s; }
     .site-nav a:hover { color: var(--paper); }
+    .site-nav .nav-cta { color: var(--paper); border: 1px solid var(--hairline-inverse); border-radius: 999px; padding: 0.55em 1.1em; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+    .site-nav .nav-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
 
     .hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; overflow: hidden; }
     .hero .lines { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
@@ -140,6 +142,7 @@
       .interest-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
+      .site-nav { gap: 6px 14px; font-size: 0.68rem; letter-spacing: 0.08em; }
       .two-col { grid-template-columns: 1fr; gap: 20px; }
       .steps { grid-template-columns: 1fr; }
       .format dl { grid-template-columns: 1fr; }
@@ -161,13 +164,10 @@
       <div class="container">
         <a class="brand" href=""><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
         <nav class="site-nav" aria-label="Site">
-          <a href="#about">About</a>
           <a href="#who">Who it's for</a>
           <a href="#how">How it works</a>
-          <a href="#format">Format</a>
           <a href="handbook/">Handbook</a>
-          <a href="handbook/10-offer-and-ask.html">Offer and Ask</a>
-          <a href="#interest">Apply</a>
+          <a class="nav-cta" href="#interest">Apply</a>
         </nav>
       </div>
     </header>
