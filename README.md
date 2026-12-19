@@ -10,6 +10,19 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
+## Link previews
+
+`index.html` and every handbook page carry Open Graph and Twitter card tags, so links shared in Slack, WhatsApp, X, LinkedIn and iMessage show a title, a description and the share card `og-image.png` (1200×630). Handbook pages get their tags from `tools/build_handbook.py`; each chapter's description is its first paragraph.
+
+The card is rendered from `tools/og-image.html`. After changing it or the hero copy, regenerate the PNG (needs Playwright with Chromium):
+
+```bash
+pip install playwright && playwright install chromium
+python3 tools/build_og_image.py
+```
+
+Platforms cache previews, so an old card can linger after a change. The [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and the [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) force a refetch.
+
 ## Deploy
 
 GitHub Actions (`.github/workflows/pages.yml`) builds the handbook and comics and publishes the site to the `gh-pages` branch:

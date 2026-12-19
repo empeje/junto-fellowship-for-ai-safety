@@ -25,6 +25,14 @@ COMICS = OUT / "comics"
 REPO = "https://github.com/empeje/junto-fellowship-for-ai-safety"
 ISSUES = f"{REPO}/issues"
 NEW_ISSUE = f"{REPO}/issues/new?template=handbook-feedback.yml&labels=handbook"
+SITE_URL = "https://juntofellowship.org/"
+SITE_NAME = "Junto Fellowship for AI Safety"
+OG_IMAGE = f"{SITE_URL}og-image.png"
+OG_IMAGE_ALT = "Junto Fellowship for AI Safety: A fellowship for AI safety builders. Coming soon."
+HANDBOOK_DESCRIPTION = (
+    "The open handbook of the Junto Fellowship for AI Safety: how the weekly peer groups run, "
+    "the three-month plan, and the open questions. Anyone can read it and suggest changes."
+)
 
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com" />\n'
@@ -138,22 +146,63 @@ COMMENTS = """<section class="wrap comments" aria-label="Comments">
 """
 
 
-def page(title: str, body: str, *, depth: int) -> str:
+def social_meta(title: str, description: str, url: str) -> str:
+    """Open Graph and Twitter card tags for link previews (Slack, WhatsApp, X, LinkedIn)."""
+    t, d, u = (html.escape(s) for s in (title, description, url))
+    alt = html.escape(OG_IMAGE_ALT)
+    return f"""<meta name="description" content="{d}" />
+  <meta name="theme-color" content="#1c1713" />
+  <link rel="canonical" href="{u}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="{SITE_NAME}" />
+  <meta property="og:url" content="{u}" />
+  <meta property="og:title" content="{t}" />
+  <meta property="og:description" content="{d}" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="{OG_IMAGE}" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{alt}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{t}" />
+  <meta name="twitter:description" content="{d}" />
+  <meta name="twitter:image" content="{OG_IMAGE}" />
+  <meta name="twitter:image:alt" content="{alt}" />"""
+
+
+def summary(text: str, limit: int = 200) -> str:
+    """First prose paragraph of a chapter as plain text, cut at a word boundary."""
+    for block in re.split(r"\n\s*\n", text):
+        block = block.strip()
+        if not block or re.match(r"(#|\||[-*+>]\s|\d+\.\s|```)", block):
+            continue
+        plain = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", block)
+        plain = re.sub(r"[*_`]", "", plain)
+        plain = " ".join(plain.split())
+        if len(plain) <= limit:
+            return plain
+        return plain[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return HANDBOOK_DESCRIPTION
+
+
+def page(title: str, body: str, *, description: str, path: str) -> str:
     """Wrap rendered body HTML in the shared page shell.
 
-    depth is 0 for handbook/index.html, 0 for chapter pages too (they sit in handbook/),
-    so both use the same relative roots.
+    Every page sits in handbook/, so all use the same relative roots. path is the page's
+    file name inside handbook/ ("" for the index), used for its absolute URL.
     """
     site_root = "../"
-    handbook_root = "./"
+    full_title = f"{title} · {SITE_NAME}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {social_meta(full_title, description, f"{SITE_URL}handbook/{path}")}
   <link rel="icon" href="{site_root}favicon.svg" type="image/svg+xml" />
   {FONTS}
-  <title>{html.escape(title)} · Junto Fellowship for AI Safety</title>
+  <title>{html.escape(full_title)}</title>
   <style>{CSS}</style>
 </head>
 <body>
@@ -220,7 +269,12 @@ def build_chapter_pages(chapters: list[dict]) -> None:
             f'or <a href="{ISSUES}?q=is%3Aissue+label%3Ahandbook">read the open discussion</a> on GitHub.</p>'
             '</aside>'
         )
-        doc = page(ch["title"], body_html + feedback + pager, depth=0)
+        doc = page(
+            ch["title"],
+            body_html + feedback + pager,
+            description=summary(ch["text"]),
+            path=f"{ch['slug']}.html",
+        )
         (OUT / f"{ch['slug']}.html").write_text(doc, encoding="utf-8")
 
 
@@ -245,7 +299,8 @@ def build_index(chapters: list[dict]) -> None:
 {items}
   </ol>
 </nav>"""
-    (OUT / "index.html").write_text(page("Handbook", body, depth=0), encoding="utf-8")
+    doc = page("Handbook", body, description=HANDBOOK_DESCRIPTION, path="")
+    (OUT / "index.html").write_text(doc, encoding="utf-8")
 
 
 def main() -> None:
