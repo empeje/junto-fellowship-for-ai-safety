@@ -38,6 +38,30 @@ We think this framing discourages people who could do valuable work in other way
 
 Some of the most useful people in any field are not researchers. They are the people who explain, connect, and get things done. This fellowship welcomes writers, creators, organizers, and people who are good at spreading ideas. You do not need to be aiming for a research position to take part. If you are agentic, meaning you tend to start things rather than wait for permission, that is a strong fit for this program.
 
+## Championing safety from a role that is not called safety
+
+Most organizations outside the AI safety field do not hire dedicated safety engineers. A bank, a hospital group, a logistics firm, or a software agency that builds AI features usually expects its machine learning engineers to cover safety as part of a generalist role, alongside everything else they ship. The same is true well beyond engineering. AI now shows up in product, legal, procurement, policy, operations, and customer work, and in most of those teams nobody has safety in their job title.
+
+That gap is an opening. A person with real safety knowledge inside such an organization can:
+
+- Propose safety work that nobody else would think to scope, such as evaluations, red-teaming, monitoring, or a review step before a model goes live.
+- Respond when a colleague, a client, or a regulator asks a question about risk, and give an answer grounded in the field rather than a guess.
+- Lead safety initiatives from the inside: set internal standards, train colleagues, and become the person others come to when something looks wrong.
+
+This path is open to engineers, but not only to them. Anyone who works where AI is being adopted can play this role in their own domain.
+
+### The impact trade-off, stated honestly
+
+People who come from effective altruism often worry that this path is less impactful than joining a well-known AI safety organization. That worry deserves a straight answer rather than reassurance.
+
+Some of it is fair. Most work inside a traditional organization does not touch the frontier of the problem. You will spend much of your time on your normal job. Your influence is bounded by one organization and its clients, and the safety work you can do may be modest compared with research at a lab or a dedicated institute. If you have a realistic shot at a role where you would work directly on the hardest open problems, that may well be the better use of your time.
+
+But the comparison is often made against the wrong alternative. For most people the choice is not between a traditional job and a top safety organization. Those organizations hire few people and receive far more applicants than they can take. The realistic alternative is often staying in the same role without the knowledge or the confidence to act on safety at all. Against that baseline, being the person who raises the question, scopes the evaluation, or stops a careless deployment can be a real contribution.
+
+There are also reasons to think this work is undervalued. Much of the harm from AI will come through ordinary deployments in ordinary organizations, not only through frontier models. Good practice spreads between companies through the people who carry it. Counterfactual impact can be high: in a dedicated safety team you may be one of many capable people, while inside a traditional organization you may be the only one who would have acted. And the path is not a dead end. Experience leading safety work in a real setting is useful if you later move into the field directly.
+
+We do not think one path is right for everyone. This fellowship treats championing safety from a non-safety role as a legitimate route, and the group is a good place to test, honestly and with specifics, whether it is the right one for you.
+
 ## The neglected middle
 
 The fellowship is aimed at a group that is easy to overlook. We call it the neglected middle. It has three features.
