@@ -5,7 +5,8 @@
 The decisions below are not yet made. Each one is listed here so that it is visible, and each will be settled and published before applications open. Until then, treat every item as open.
 
 - **Cohort size:** *To be decided*.
-- **Dates and time zone:** *To be decided*.
+- **Dates:** *To be decided*.
+- **Time zones:** groups are formed by region so each session falls in reasonable local hours (see chapter 4); exact regional boundaries are *To be decided*.
 - **Cost, and whether the fellowship is free:** *To be decided*.
 - **Eligibility:** *To be decided*.
 - **Application process:** applicants submit a draft three-month plan (see chapter 8); the rest is *To be decided*.
