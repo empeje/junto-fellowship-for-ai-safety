@@ -72,9 +72,11 @@
     .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: 22px; }
     .brand { display: inline-flex; align-items: center; gap: 0.55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; text-decoration: none; color: var(--paper); }
     .brand .ornament { color: var(--ember); font-size: 1.1em; line-height: 1; }
-    .site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
     .site-nav a { color: rgba(244, 236, 216, 0.7); text-decoration: none; transition: color 0.25s; }
     .site-nav a:hover { color: var(--paper); }
+    .site-nav .nav-cta { color: var(--paper); border: 1px solid var(--hairline-inverse); border-radius: 999px; padding: 0.55em 1.1em; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+    .site-nav .nav-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
 
     .hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; overflow: hidden; }
     .hero .lines { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
@@ -140,6 +142,7 @@
       .interest-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
+      .site-nav { gap: 6px 14px; font-size: 0.68rem; letter-spacing: 0.08em; }
       .two-col { grid-template-columns: 1fr; gap: 20px; }
       .steps { grid-template-columns: 1fr; }
       .format dl { grid-template-columns: 1fr; }
@@ -161,12 +164,10 @@
       <div class="container">
         <a class="brand" href=""><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
         <nav class="site-nav" aria-label="Site">
-          <a href="#about">About</a>
+          <a href="#who">Who it's for</a>
           <a href="#how">How it works</a>
-          <a href="#format">Format</a>
           <a href="handbook/">Handbook</a>
-          <a href="handbook/10-offer-and-ask.html">Offer and Ask</a>
-          <a href="#interest">Apply</a>
+          <a class="nav-cta" href="#interest">Apply</a>
         </nav>
       </div>
     </header>
@@ -185,14 +186,33 @@
           <a class="btn btn--inverse" href="handbook/">Read the handbook</a>
         </div>
       </div>
-      <a class="scroll-cue" href="#how" aria-label="Scroll to How it works">
+      <a class="scroll-cue" href="#who" aria-label="Scroll to Who it's for">
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6.5l6 6 6-6"/></svg>
       </a>
     </div>
   </div>
 
   <main>
-    <section class="section" id="how">
+    <section class="section" id="who">
+      <div class="container">
+        <div class="two-col reveal">
+          <p class="eyebrow">Who it's for</p>
+          <div>
+            <h2 class="statement">For people who left a bootcamp or conference with momentum, and want it to last.</h2>
+            <p class="body-copy">Many people come out of an AI safety bootcamp or a conference like EAG and start an accountability group with the people they met there. These groups help, but they are usually ad hoc: no set format, no clear roles, and nothing to fall back on when the agenda falls through. Junto gives that instinct a structure.</p>
+            <p class="body-copy">It is also not only a pipeline into a job. A job is one way to have an impact, not the goal. Bring a job search if that is your next step, or bring a project that is purely your own: a bet you are making out of curiosity, with no financial incentive behind it. Writing, building, organizing and research all count.</p>
+          </div>
+        </div>
+        <ul class="steps">
+          <li class="step reveal"><span class="step-num">Format</span><h3>A set rhythm</h3><p>Every session runs the same agenda: check-in, presentations, critique, a standing query and commitments.</p></li>
+          <li class="step reveal"><span class="step-num">Roles</span><h3>Shared running</h3><p>Presenter, facilitator, timekeeper and scribe rotate, so no one carries the whole load.</p></li>
+          <li class="step reveal"><span class="step-num">Fallback</span><h3>Standing queries</h3><p>Everyone answers the same short questions every session, so a week still counts when a presentation falls through.</p></li>
+          <li class="step reveal"><span class="step-num">Support</span><h3>Someone stays</h3><p>The organization attends every session, and this cohort is the first step toward matching many more people into Junto groups.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section hairline-top" id="how">
       <div class="container">
         <div class="two-col reveal">
           <p class="eyebrow">How it works</p>
@@ -201,7 +221,7 @@
           </div>
         </div>
         <ol class="steps">
-          <li class="step reveal"><span class="step-num">I.</span><h3>Bring a three-month project</h3><p>Apply with a short project you can finish in three months, such as getting into an AI safety fellowship, writing a paper, or publishing a few blog posts. Your plan is reviewed when you apply, then checked in the first weeks to make sure it fits.</p></li>
+          <li class="step reveal"><span class="step-num">I.</span><h3>Bring a three-month project</h3><p>Apply with a short project you can finish in three months, such as getting into an AI safety fellowship, writing a paper, publishing a few blog posts, or a project that is purely your own. Your plan is reviewed when you apply, then checked in the first weeks to make sure it fits.</p></li>
           <li class="step reveal"><span class="step-num">II.</span><h3>Meet weekly</h3><p>Each session, you share progress, get critique, and commit to the next step.</p></li>
           <li class="step reveal"><span class="step-num">III.</span><h3>Support each other</h3><p>Members introduce one another, co-apply for grants, and share opportunities.</p></li>
           <li class="step reveal"><span class="step-num">IV.</span><h3>Ship and reflect</h3><p>Finish with a real output, and a clearer view of what you want to do next.</p></li>
