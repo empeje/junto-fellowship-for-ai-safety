@@ -16,7 +16,7 @@ Every week has the same rhythm. You make a commitment, you do the work, and you 
 
 ## Phase one: Scoping (weeks 1 to 4)
 
-You do not choose your project here. You bring it with you: every member applies with a short project they can finish in three months, written up as a draft plan (see chapter 8). The project can be modest, such as finishing a course, running a job search, or reaching out to potential employers, and the draft can be rough. The first four weeks are about making sure that plan is right, and that it really fits, before you spend effort on the work. Nothing is locked until the end of week four.
+You do not choose your project here. You bring it with you: every member applies with a short project they can finish in three months, written up as a draft plan (see chapter 8). The project can be modest, such as finishing a course, running a job search, or reaching out to potential employers. The draft plan is required, but it does not need to be final. The first four weeks are about refining that plan with the group, making sure it is right and that it really fits, before you spend effort on the work. The plan is locked at the end of week four.
 
 In week one, you diagnose. Write down what your project is trying to make or understand, who it is for, and what you already know. Name the parts you do not know yet. A diagnosis is short, usually one or two pages, and it should be comfortable saying "I do not know" in several places.
 
