@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-label="Terms, open questions, and contributing" width="100%"><rect width="900" height="240" fill="#faf5e6"/><g transform="translate(0 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<path d="M136 94 L164 94 L167 120 L133 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M142 120 L141 168 M158 120 L159 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="150" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M134 70 Q150 52 166 70 L161 68 Q150 60 139 68 Z" fill="#231f1a" stroke="#231f1a" stroke-width="1"/>
+<text x="162" y="62" font-size="16" fill="#6e2a1a" font-family="Georgia, serif">?</text>
+<path d="M136 98 L128 128 M164 98 L172 128" stroke="#231f1a" stroke-width="2"/>
+<rect x="70" y="36" width="142" height="26" rx="4" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M84 62 L78 72 L94 62" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><text x="141.0" y="53" text-anchor="middle" font-size="11" fill="#231f1a" font-family="Georgia, serif">Dates? Cost? Size?</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">Some decisions are still open.</text></g><g transform="translate(300 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<rect x="70" y="124" width="160" height="6" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/><path d="M78 130 V168 M222 130 V168" stroke="#231f1a" stroke-width="2"/>
+<path d="M96 94 L124 94 L127 120 L93 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M102 120 L101 168 M118 120 L119 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="110" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M97 78 Q110 54 123 78" fill="none" stroke="#231f1a" stroke-width="3"/>
+<text x="122" y="62" font-size="16" fill="#6e2a1a" font-family="Georgia, serif">?</text>
+<path d="M96 98 L88 128 M124 98 L132 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M186 94 L214 94 L217 120 L183 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M186 98 L214 98 L212 128 L188 128 Z" fill="none" stroke="#231f1a" stroke-width="1" />
+<path d="M192 120 L191 168 M208 120 L209 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="200" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M190 74 Q200 64 210 74" fill="#231f1a"/>
+<path d="M186 98 L178 128 M214 98 L222 128" stroke="#231f1a" stroke-width="2"/>
+<rect x="150" y="100" width="48" height="32" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M150 100 L174 118 L198 100" fill="none" stroke="#231f1a" stroke-width="1.2"/><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">The first cohort will answer the</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">open questions.</text></g><g transform="translate(600 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<path d="M56 94 L84 94 L87 120 L53 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M62 120 L61 168 M78 120 L79 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="70" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M54 70 Q70 52 86 70 L81 68 Q70 60 59 68 Z" fill="#231f1a" stroke="#231f1a" stroke-width="1"/>
+<path d="M56 98 L44 122 M84 98 L104 94" stroke="#231f1a" stroke-width="2"/>
+<path d="M162 60 L178 60 L180 78 L160 78 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M164 64 L176 64 M164 70 L176 70" stroke="#6e2a1a" stroke-width="1"/><path d="M166 56 Q170 50 174 56" fill="none" stroke="#231f1a" stroke-width="1.4"/>
+<path d="M200 130 L230 90 Q234 84 238 90 Q230 100 208 134 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M200 130 L194 138" stroke="#231f1a" stroke-width="1.4"/><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">Anyone may suggest a change to</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">this book.</text></g></svg>
