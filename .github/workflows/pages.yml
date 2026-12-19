@@ -11,15 +11,21 @@ permissions:
   contents: write
   pull-requests: write
 
-# Every run pushes to the gh-pages branch; serialize them so pushes never race.
+# One group per PR or branch: a group keeps only one pending run, so a shared group would let
+# one PR's events cancel the main deploy or another PR's cleanup. Runs in different groups can
+# push to gh-pages at the same time; both deploy actions rebase and retry a rejected push, and
+# they write disjoint paths (site root vs pr-preview/pr-N), so the rebase cannot conflict.
 concurrency:
-  group: gh-pages
+  group: pages-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    # GITHUB_TOKEN is read-only for pull requests from forks, so they get no preview.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    # Only main deploys the live site, including manual runs. GITHUB_TOKEN is read-only for
+    # pull requests from forks, so they get no preview.
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
