@@ -76,19 +76,29 @@ What the group does in this phase: sessions focus on final progress presentation
 
 *The cohort size is to be decided.* The group must be large enough that each session brings a real variety of perspective, and small enough that every member presents and receives critique in one session. The rotation design in the roles chapter depends on this number, so it will be fixed before the first session.
 
-## Weekly time commitment: To be decided
+## Weekly time commitment: About 3 to 5 hours, as an estimate
 
-*The weekly time commitment is to be decided.* You will need to spend time on your project outside the session, and the amount will vary with the project. The number will be published before enrolment opens.
+*The weekly time commitment is an estimate, not yet a measured number.* Plan for about 3 to 5 hours a week: the weekly session (90 minutes in the current proposal, see below), plus about 1.5 to 3.5 hours on your own project, including your log entry and preparing to present when it is your turn. Some projects will need more in some weeks, especially around the midpoint review and in the finishing phase. The first cohort will check this estimate against what members really spend (see chapter 11), and the number will be confirmed before enrolment opens.
+
+## Time zones: Groups are formed by region
+
+The fellowship is online and open to people anywhere, so one shared time slot cannot work for everyone. Instead, each Junto group is formed from members in nearby time zones, so that every session falls in reasonable local hours for all of its members. As a starting point, groups are formed in three regions:
+
+- **Asia-Pacific:** roughly UTC+5 to UTC+12.
+- **Europe and Africa:** roughly UTC-1 to UTC+4.
+- **The Americas:** roughly UTC-10 to UTC-2.
+
+When you apply, you give your time zone and the hours in which you can reliably meet. Each group then agrees on one fixed weekly slot and keeps it for the twelve weeks, because a stable slot matters more than a perfect one. If a region has too few applicants to form a group, members are placed in the nearest region whose hours they can manage. The exact regional boundaries may shift with where applicants are, and will be confirmed before the first cohort starts.
 
 ## Session length: To be decided, with a proposal
 
 *The length of the single weekly session is to be decided.* As a proposal to react to, we suggest 90 minutes, with a 60-minute variant if the cohort is small or the schedule is tight. A 90-minute session might be allocated like this:
 
-- Opening and check-in: 10 minutes
-- Progress presentations: 30 minutes
-- Critique: 25 minutes
+- Opening and check-in: 15 minutes (opening 5, check-in 10)
+- Progress presentations: 30 minutes (two presenters, 15 minutes each)
+- Critique: 20 minutes (10 minutes per presenter)
 - Standing query: 10 minutes
-- Commitments and close: 15 minutes
+- Commitments and close: 15 minutes (commitments 10, close 5)
 
 In the 60-minute variant, presentations drop to one presenter per session, and critique and the standing query shrink to match. The step-by-step version of the session is in the next chapter.
 
