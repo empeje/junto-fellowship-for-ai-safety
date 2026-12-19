@@ -90,6 +90,8 @@ The fellowship is online and open to people anywhere, so one shared time slot ca
 
 When you apply, you give your time zone and the hours in which you can reliably meet. Each group then agrees on one fixed weekly slot and keeps it for the twelve weeks, because a stable slot matters more than a perfect one. If a region has too few applicants to form a group, members are placed in the nearest region whose hours they can manage. The exact regional boundaries may shift with where applicants are, and will be confirmed before the first cohort starts.
 
+Regions keep the hours manageable, but they are not walls. Within those hours, we mix members from neighboring regions as much as we can, so that groups cross-pollinate ideas across regions without anyone giving up a workable meeting time.
+
 ## Session length: To be decided, with a proposal
 
 *The length of the single weekly session is to be decided.* As a proposal to react to, we suggest 90 minutes, with a 60-minute variant if the cohort is small or the schedule is tight. A 90-minute session might be allocated like this:
