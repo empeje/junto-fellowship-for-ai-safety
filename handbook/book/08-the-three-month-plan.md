@@ -4,12 +4,17 @@
 
 In this Junto, a project is one short piece of work of your own that you can finish in three months. You bring it to the group before the fellowship starts: you describe it in your application, as a draft plan, and the fellowship is built around carrying it out. You do not arrive empty-handed and pick a project in week one.
 
-A project does not have to be research. Anything that fits three months and that you can show was done counts. For example:
+A project does not have to be research, and it does not have to be ambitious. Anything that fits three months and that you can show was done counts. For example:
 
+- Finishing an AI safety course and writing up what you took from it.
+- Running a job search: choosing the roles you will target, preparing your applications, and sending them.
+- Reaching out to potential employers or collaborators in AI safety, and holding a set number of conversations with them.
 - Getting accepted into an AI safety fellowship or program within the three months.
 - Writing a paper, or a literature review, and sharing it.
 - Publishing a few blog posts on one AI safety topic.
 - Building a small tool, running a reading group, or producing a short explainer series.
+
+If you are changing careers, you may have solid work experience but no clear idea yet of where you fit in AI safety. That is a good reason to join, not a reason to wait. Pick a low-key project such as one of the first three above. Your draft plan can be rough: weeks 1 to 4 are a scoping phase, and the plan is not locked until the end of week 4 (see "How plans are reviewed" below).
 
 What matters is the fit. A project that needs a year is too big, however good it is. A project with no clear end is not yet a project.
 
