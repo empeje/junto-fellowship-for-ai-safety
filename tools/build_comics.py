@@ -247,7 +247,7 @@ STRIPS = [
     ]),
     ("04-format-and-duration", "Format and duration", [
         (P(ground(), phases(40, 60), person(260, "gentleman")),
-         "Weeks 1 to 4: decide what to build."),
+         "Weeks 1 to 4: test the plan you brought, and cut it to fit."),
         (P(ground(), phases(40, 60), person(140, "lady"), person(230, "printer")),
          "Weeks 5 to 8: build it, with a midpoint review."),
         (P(ground(), phases(40, 60), person(90, "gentleman"), person(170, "lady"), person(240, "printer")),
@@ -283,7 +283,7 @@ STRIPS = [
         (P(ground(), table(70, 160), person(110, "lady"), letter(150, 100), check(210, 110)),
          "A specific plan has a date and a deliverable."),
         (P(ground(), clock(90, 90), person(180, "gentleman"), check(230, 120), phases(40, 150)),
-         "Review in week 4, and revise openly."),
+         "Checked at application, locked by week 4."),
     ]),
     ("09-accountability-and-shared-resources", "Accountability and shared resources", [
         (P(ground(), table(70, 160), person(110, "gentleman"), quill(160, 100), letter(170, 110)),

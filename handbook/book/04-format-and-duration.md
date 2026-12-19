@@ -8,7 +8,7 @@ Several numbers in this chapter are still open. Where a decision has not been ma
 
 The fellowship runs for twelve weeks, split into three phases of unequal length. Each phase has one main job:
 
-- **Scoping** (weeks 1 to 4): understand the problem, write a plan, and make the plan honest.
+- **Scoping** (weeks 1 to 4): test the plan you brought, cut it to fit three months, and make it honest.
 - **Building** (weeks 5 to 8): do the work, and check it at the midpoint.
 - **Finishing** (weeks 9 to 12): ship what you have, write it up, hand it off, and decide what comes next.
 
@@ -16,11 +16,11 @@ Every week has the same rhythm. You make a commitment, you do the work, and you 
 
 ## Phase one: Scoping (weeks 1 to 4)
 
-The first four weeks are about getting the question right before you spend effort on the answer.
+You do not choose your project here. You bring it with you: every member applies with a short project they can finish in three months, written up as a draft plan (see chapter 8). The first four weeks are about making sure that plan is right, and that it really fits, before you spend effort on the work.
 
-In week one, you diagnose. Write down what you are trying to make or understand, who it is for, and what you already know. Name the parts you do not know yet. A diagnosis is short, usually one or two pages, and it should be comfortable saying "I do not know" in several places.
+In week one, you diagnose. Write down what your project is trying to make or understand, who it is for, and what you already know. Name the parts you do not know yet. A diagnosis is short, usually one or two pages, and it should be comfortable saying "I do not know" in several places.
 
-In weeks two and three, you write and revise a plan. The plan states your goal, the smallest useful version of it, the main assumptions it rests on, and the first three to five concrete tasks. Expect to rewrite it at least once after feedback from the group.
+In weeks two and three, you revise your plan. The plan states your goal, the smallest useful version of it, the main assumptions it rests on, and the first three to five concrete tasks. The group checks it rigorously against the three-month limit. Expect to rewrite it at least once after that feedback.
 
 In week four, you present your first progress report. This is not a demonstration. It is a short account of what you learned since the diagnosis, what changed in your plan, and what you will do in the building phase.
 
@@ -29,7 +29,7 @@ What the group does in this phase: it reads diagnoses and plans, asks questions,
 What you produce:
 
 - A diagnosis (week 1)
-- A written plan, with at least one revision (weeks 2 and 3)
+- Your plan, revised at least once (weeks 2 and 3)
 - A first progress report (week 4)
 - A weekly commitment and a short log entry every week
 
