@@ -30,7 +30,8 @@ The first cohort will not have all the answers. Part of its job is to test the d
 7. How should a finished project be shown to others, and what counts as finished?
 8. How can people with limited time, unreliable internet, or limited English take part fully?
 9. Does the Offer and Ask board get more offers than asks over time? If not, why not?
-10. Which parts of this handbook were unclear, wrong, or unhelpful, and what should be kept or dropped?
+10. Do projects and Offer and Ask introductions turn into paid roles, contracts, or follow-on funding, and how long does that take? (See chapter 12.)
+11. Which parts of this handbook were unclear, wrong, or unhelpful, and what should be kept or dropped?
 
 Record answers in the shared handbook so that the next cohort starts from them.
 

@@ -98,3 +98,7 @@ The board is moderated by a rotating moderator. The rotation follows the same sc
 The moderator's job is to check new posts within two working days, ask for clarity where a post is vague, remove spam or private data, close expired posts, and nudge posters who have not replied. The moderator does not judge whether an offer is worth taking up or whether an ask is deserving. Those decisions belong to the people involved.
 
 Anyone can flag a post for the moderator. Disputes that the moderator cannot settle go to the facilitators.
+
+## Outcomes
+
+The fellowship tracks whether board exchanges and introductions lead to paid roles, contracts, or follow-on funding. How that is counted, recorded, and kept private is described in chapter 12.
