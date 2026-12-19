@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A three-month fellowship for builders working on AI safety. Coming soon." />
+  <meta name="theme-color" content="#1c1713" />
+  <link rel="canonical" href="https://juntofellowship.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Junto Fellowship for AI Safety" />
+  <meta property="og:url" content="https://juntofellowship.org/" />
+  <meta property="og:title" content="A fellowship for AI safety builders" />
+  <meta property="og:description" content="Junto is a weekly peer group modeled on Benjamin Franklin's. A three-month fellowship for builders working on AI safety. Coming soon." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://juntofellowship.org/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Junto Fellowship for AI Safety: A fellowship for AI safety builders. Coming soon." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A fellowship for AI safety builders" />
+  <meta name="twitter:description" content="Junto is a weekly peer group modeled on Benjamin Franklin's. A three-month fellowship for builders working on AI safety. Coming soon." />
+  <meta name="twitter:image" content="https://juntofellowship.org/og-image.png" />
+  <meta name="twitter:image:alt" content="Junto Fellowship for AI Safety: A fellowship for AI safety builders. Coming soon." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap" />
+  <title>Junto Fellowship for AI Safety · Coming Soon</title>
+  <style>
+    :root {
+      --paper: #f7f1e3;
+      --card: #fbf7ec;
+      --ink: #231f1a;
+      --night: #1c1713;
+      --muted: #6a5f52;
+      --accent: #6e2a1a;
+      --ember: #d9925f;
+      --hairline: rgba(35, 31, 26, 0.14);
+      --hairline-strong: rgba(35, 31, 26, 0.26);
+      --hairline-inverse: rgba(244, 236, 216, 0.18);
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+      --container: 1200px;
+      --gutter: clamp(20px, 4vw, 48px);
+      --section-y: clamp(72px, 10vw, 136px);
+      --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65;
+      color: var(--ink); background: var(--paper);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><circle cx='14' cy='14' r='9' fill='none' stroke='%236e2a1a' stroke-width='3'/><path d='M8 14h12' stroke='%236e2a1a' stroke-width='2.5'/></svg>") 14 14, auto;
+    }
+    a, button, label, summary { cursor: pointer; }
+    input, textarea { cursor: text; }
+    a { color: inherit; }
+    ::selection { background: rgba(110, 42, 26, 0.18); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 340; letter-spacing: -0.015em; line-height: 1.1; text-wrap: balance; }
+
+    .container { max-width: var(--container); margin: 0 auto; padding-inline: var(--gutter); }
+    .eyebrow { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before { content: "\2767"; font-family: var(--serif); letter-spacing: 0; margin-right: 0.6em; }
+    .statement { font-family: var(--serif); font-weight: 360; font-size: clamp(1.55rem, 3.1vw, 2.35rem); line-height: 1.22; letter-spacing: -0.01em; max-width: 30ch; margin-bottom: 1.4rem; text-wrap: balance; }
+    .body-copy { color: var(--muted); max-width: 38rem; }
+    .body-copy + .body-copy { margin-top: 1rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.6em; padding: 0.9em 1.6em;
+      font-family: var(--mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink); background: transparent; border: 1px solid var(--hairline-strong); border-radius: 999px;
+      text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+    .btn:hover, .btn--solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .btn--solid:hover { background: var(--accent); border-color: var(--accent); }
+    .btn--inverse { color: var(--paper); border-color: var(--hairline-inverse); }
+    .btn--inverse:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
+    .btn--ember { background: var(--paper); border-color: var(--paper); color: var(--night); }
+    .btn--ember:hover { background: var(--ember); border-color: var(--ember); color: var(--night); }
+    .btn .arrow { transition: transform 0.25s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; }
+
+    /* Header and hero share the dark ground */
+    .dark { background: var(--night); color: var(--paper); }
+    .site-header { position: absolute; inset: 0 0 auto; z-index: 3; }
+    .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-block: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 0.55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; text-decoration: none; color: var(--paper); }
+    .brand .ornament { color: var(--ember); font-size: 1.1em; line-height: 1; }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .site-nav a { color: rgba(244, 236, 216, 0.7); text-decoration: none; transition: color 0.25s; }
+    .site-nav a:hover { color: var(--paper); }
+    .site-nav .nav-cta { color: var(--paper); border: 1px solid var(--hairline-inverse); border-radius: 999px; padding: 0.55em 1.1em; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+    .site-nav .nav-cta:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
+
+    .hero { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; overflow: hidden; }
+    .hero .lines { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+    .hero-inner { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; gap: 1.4rem; padding-block: 128px 88px; }
+    .hero .scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--night) 0%, rgba(28, 23, 19, 0.85) 38%, rgba(28, 23, 19, 0) 62%), linear-gradient(180deg, rgba(28, 23, 19, 0.9) 0%, rgba(28, 23, 19, 0) 22%); }
+    .hero .eyebrow { color: rgba(244, 236, 216, 0.72); display: flex; align-items: center; flex-wrap: wrap; gap: 10px 0; }
+    .hero .eyebrow::before { color: var(--ember); }
+    .stamp { display: inline-block; border: 1.5px solid var(--ember); color: var(--ember); padding: 2px 9px; margin-right: 14px; transform: rotate(-2deg); letter-spacing: 0.14em; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; line-height: 1.04; max-width: 15ch; color: #fff; }
+    .hero .lede { font-family: var(--serif); font-size: clamp(1.1rem, 1.6vw, 1.3rem); font-weight: 380; line-height: 1.55; color: rgba(244, 236, 216, 0.8); max-width: 38rem; }
+    .hero .lede::first-letter { float: left; font-size: 3.3em; line-height: 0.85; padding: 6px 10px 0 0; color: var(--ember); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 0.4rem; }
+    .scroll-cue { position: absolute; z-index: 3; bottom: 16px; left: 50%; transform: translateX(-50%); width: 48px; height: 44px; display: grid; place-items: center; color: rgba(244, 236, 216, 0.6); transition: color 0.25s; }
+    .scroll-cue:hover { color: #fff; }
+
+    .ink-letter { display: inline-block; opacity: 0; transform-origin: 50% 80%; animation: strike 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+    @keyframes strike {
+      0%   { opacity: 0; transform: rotate(var(--tilt, 0deg)) scale(1.35); filter: blur(2.5px); }
+      55%  { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(0.97); filter: blur(0); text-shadow: 0 0 10px rgba(217, 146, 95, 0.55); }
+      100% { opacity: 1; transform: rotate(var(--tilt, 0deg)) scale(1); filter: blur(0); text-shadow: none; }
+    }
+
+    /* Sections */
+    .section { padding-block: var(--section-y); }
+    .hairline-top { border-top: 1px solid var(--hairline); }
+    .two-col { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: clamp(24px, 5vw, 80px); align-items: start; }
+
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 40px); margin-top: clamp(32px, 4vw, 56px); }
+    .step { border-top: 1px solid var(--hairline-strong); padding-top: 1.2rem; }
+    .step-num { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--accent); }
+    .step h3 { font-size: 1.35rem; margin: 0.6rem 0 0.5rem; }
+    .step p { color: var(--muted); font-size: 0.95rem; }
+
+    .format { background: var(--night); color: var(--paper); }
+    .format .eyebrow { color: rgba(244, 236, 216, 0.65); }
+    .format .eyebrow::before { color: var(--ember); }
+    .format .statement { color: #fff; }
+    .format dl { display: grid; grid-template-columns: max-content 1fr; border-top: 1px solid var(--hairline-inverse); }
+    .format dt, .format dd { padding-block: 18px; border-bottom: 1px solid var(--hairline-inverse); }
+    .format dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); padding-right: clamp(20px, 4vw, 56px); padding-top: 22px; }
+    .format dd { color: rgba(244, 236, 216, 0.8); }
+
+    .interest-layout { display: grid; grid-template-columns: 1fr minmax(300px, 440px); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    form.interest { display: grid; gap: 16px; padding: clamp(22px, 3vw, 32px); background: var(--card); border: 1px solid var(--hairline); }
+    form.interest label { display: grid; gap: 6px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    form.interest input { font: inherit; font-family: var(--sans); font-size: 1rem; letter-spacing: normal; text-transform: none; color: var(--ink); padding: 10px 0; background: transparent; border: 0; border-bottom: 1px solid var(--hairline-strong); border-radius: 0; }
+    form.interest input:focus { outline: none; border-bottom-color: var(--accent); }
+    form.interest .btn { justify-self: start; margin-top: 6px; }
+    .note { font-size: 0.82rem; color: var(--muted); }
+
+    .comments .note { margin-bottom: 1.5rem; }
+
+    footer { background: var(--night); color: rgba(244, 236, 216, 0.65); font-size: 0.85rem; }
+    footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 40px 56px; }
+    footer .brand { font-size: 1rem; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+    .reveal.is-inview { opacity: 1; transform: none; }
+    .no-js .reveal { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .interest-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .site-nav { gap: 6px 14px; font-size: 0.68rem; letter-spacing: 0.08em; }
+      .two-col { grid-template-columns: 1fr; gap: 20px; }
+      .steps { grid-template-columns: 1fr; }
+      .format dl { grid-template-columns: 1fr; }
+      .format dt { border-bottom: 0; padding-bottom: 0; }
+      .format dd { padding-top: 6px; }
+      .hero .scrim { background: linear-gradient(90deg, rgba(28, 23, 19, 0.92) 0%, rgba(28, 23, 19, 0.7) 100%), linear-gradient(180deg, rgba(28, 23, 19, 0.9) 0%, rgba(28, 23, 19, 0) 22%); }
+      .hero-inner { padding-block: 150px 80px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="no-js">
+
+  <div class="dark">
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href=""><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
+        <nav class="site-nav" aria-label="Site">
+          <a href="#who">Who it's for</a>
+          <a href="#how">How it works</a>
+          <a href="handbook/">Handbook</a>
+          <a class="nav-cta" href="#interest">Apply</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="about">
+      <img class="lines" src="hero-lines.svg" alt="" />
+      <div class="scrim"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="stamp">Coming soon</span></p>
+        <h1>A fellowship for AI safety builders.</h1>
+        <p class="lede">
+          Junto is a weekly peer group modeled on Benjamin Franklin's. AI safety building is easier when done together. Junto is your support system.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--ember" href="#interest">Express interest <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--inverse" href="handbook/">Read the handbook</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#who" aria-label="Scroll to Who it's for">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6.5l6 6 6-6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <section class="section" id="who">
+      <div class="container">
+        <div class="two-col reveal">
+          <p class="eyebrow">Who it's for</p>
+          <div>
+            <h2 class="statement">For people who left a bootcamp or conference with momentum, and want it to last.</h2>
+            <p class="body-copy">Many people come out of an AI safety bootcamp or a conference like EAG and start an accountability group with the people they met there. These groups help, but they are usually ad hoc: no set format, no clear roles, and nothing to fall back on when the agenda falls through. Junto gives that instinct a structure.</p>
+            <p class="body-copy">It is also not only a pipeline into a job. A job is one way to have an impact, not the goal. Bring a job search if that is your next step, or bring a project that is purely your own: a bet you are making out of curiosity, with no financial incentive behind it. Writing, building, organizing and research all count.</p>
+          </div>
+        </div>
+        <ul class="steps">
+          <li class="step reveal"><span class="step-num">Format</span><h3>A set rhythm</h3><p>Every session runs the same agenda: check-in, presentations, critique, a standing query and commitments.</p></li>
+          <li class="step reveal"><span class="step-num">Roles</span><h3>Shared running</h3><p>Presenter, facilitator, timekeeper and scribe rotate, so no one carries the whole load.</p></li>
+          <li class="step reveal"><span class="step-num">Fallback</span><h3>Standing queries</h3><p>Everyone answers the same short questions every session, so a week still counts when a presentation falls through.</p></li>
+          <li class="step reveal"><span class="step-num">Support</span><h3>Someone stays</h3><p>The organization attends every session, and this cohort is the first step toward matching many more people into Junto groups.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section hairline-top" id="how">
+      <div class="container">
+        <div class="two-col reveal">
+          <p class="eyebrow">How it works</p>
+          <div>
+            <h2 class="statement">Twelve weeks, one project, and a small group that meets every week.</h2>
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step-num">I.</span><h3>Bring a three-month project</h3><p>Apply with a short project you can finish in three months. It does not have to be research: finishing a course, running a job search, reaching out to potential employers, getting into an AI safety fellowship, writing a paper, publishing a few blog posts, or a project that is purely your own all count. Submit a draft plan for it with your application. The draft does not need to be final: it is reviewed when you apply, then refined with your group in the first four weeks before it is locked.</p></li>
+          <li class="step reveal"><span class="step-num">II.</span><h3>Meet weekly</h3><p>Each session, you share progress, get critique, and commit to the next step.</p></li>
+          <li class="step reveal"><span class="step-num">III.</span><h3>Support each other</h3><p>Members introduce one another, co-apply for grants, and share opportunities.</p></li>
+          <li class="step reveal"><span class="step-num">IV.</span><h3>Ship and reflect</h3><p>Finish with a real output, and a clearer view of what you want to do next.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section format" id="format">
+      <div class="container two-col reveal">
+        <p class="eyebrow">The format</p>
+        <div>
+          <h2 class="statement">Modeled on Franklin's Junto: a fixed rhythm and a group small enough to know each other.</h2>
+          <dl>
+            <dt>Cadence</dt><dd>One session per week, for twelve weeks. Each Junto is about 90 minutes, online.</dd>
+            <dt>Time</dt><dd>About 3 to 5 hours a week: the 90-minute Junto, plus 1.5 to 3.5 hours on your own project. This is an estimate the first cohort will test.</dd>
+            <dt>Time zones</dt><dd>Groups are formed by region, such as Asia-Pacific, Europe and Africa, and the Americas, so every Junto falls in reasonable local hours. Within those hours, we mix members from neighboring regions as much as we can, so groups cross-pollinate across regions without anyone giving up a workable time. Each group agrees on one fixed weekly slot.</dd>
+            <dt>Size</dt><dd>Small cohorts, so everyone gets airtime.</dd>
+            <dt>Who</dt><dd>Anyone, anywhere, with at least two years of experience and a wish for more impactful work. Writers, organizers, researchers and engineers are all welcome.</dd>
+            <dt>Facilitation</dt><dd>Members take turns facilitating. The organization always attends, so support stays steady while facilitation rotates.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interest">
+      <div class="container two-col reveal">
+        <p class="eyebrow">Express interest</p>
+        <div class="interest-layout">
+          <div>
+            <h2 class="statement">The first cohort is being planned.</h2>
+            <p class="body-copy">Leave your details and we will reach out when applications open.</p>
+          </div>
+
+          <div>
+            <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+            <form class="interest" action="https://app.kit.com/forms/10281053/subscriptions" method="post" data-sv-form="10281053">
+              <label>
+                First name
+                <input type="text" name="fields[first_name]" autocomplete="given-name" />
+              </label>
+              <label>
+                Last name
+                <input type="text" name="fields[last_name]" autocomplete="family-name" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email_address" autocomplete="email" required />
+              </label>
+              <button class="btn btn--solid" type="submit">Subscribe <span class="arrow" aria-hidden="true">&rarr;</span></button>
+              <p class="note">Your details go to the fellowship's mailing list through Kit. You will get a confirmation email.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="section hairline-top comments" aria-label="Comments">
+    <div class="container two-col">
+      <p class="eyebrow">Comments</p>
+      <div>
+        <p class="note">Discuss this page with GitHub. You need a GitHub account to comment.</p>
+        <script src="https://giscus.app/client.js"
+                data-repo="empeje/junto-fellowship-for-ai-safety"
+                data-repo-id="R_kgDOWGAKfw"
+                data-category="General"
+                data-category-id="DIC_kwDOWGAKf84DMmns"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="0"
+                data-input-position="bottom"
+                data-theme="light"
+                data-lang="en"
+                crossorigin="anonymous"
+                async></script>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <a class="brand" href=""><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
+      <span>Inspired by Benjamin Franklin's Junto and the Kernel Fellowship.</span>
+    </div>
+  </footer>
+
+<script>
+  // Reveal sections as they scroll into view.
+  (function () {
+    document.body.classList.remove('no-js');
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-inview'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-inview'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (el, i) {
+      if (el.classList.contains('step')) el.style.transitionDelay = (i % 4) * 0.08 + 's';
+      io.observe(el);
+    });
+  })();
+
+  // Letterpress headline with a typewriter sound.
+  // Browsers block audio until the visitor interacts with the page. If the sound can
+  // start at load, it does. If not, the headline plays again with sound on the first
+  // click, tap or key press.
+  (function () {
+    var h = document.querySelector('.hero h1');
+    if (!h) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var text = h.textContent;
+    h.setAttribute('aria-label', text);
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var audio = AC ? new AC() : null;
+
+    // The strike animation reaches its impact (55%) about 0.23s after each letter starts.
+    var IMPACT = 0.42 * 0.55;
+
+    function click(when) {
+      var len = Math.floor(audio.sampleRate * 0.025);
+      var buf = audio.createBuffer(1, len, audio.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var k = 0; k < len; k++) data[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 6);
+      var src = audio.createBufferSource();
+      var gain = audio.createGain();
+      gain.gain.value = 0.18;
+      src.buffer = buf;
+      src.playbackRate.value = 0.9 + Math.random() * 0.3;
+      src.connect(gain).connect(audio.destination);
+      src.start(audio.currentTime + when);
+    }
+
+    function strike(base, withSound) {
+      h.textContent = '';
+      var i = 0;
+      text.split(' ').forEach(function (word, wi, words) {
+        var w = document.createElement('span');
+        w.style.whiteSpace = 'nowrap';
+        w.setAttribute('aria-hidden', 'true');
+        word.split('').forEach(function (ch) {
+          var span = document.createElement('span');
+          span.className = 'ink-letter';
+          span.style.setProperty('--tilt', (Math.random() * 3 - 1.5).toFixed(2) + 'deg');
+          var t = base + i * 0.06;
+          span.style.animationDelay = t + 's';
+          span.textContent = ch;
+          w.appendChild(span);
+          if (withSound && audio) click(t + IMPACT);
+          i++;
+        });
+        h.appendChild(w);
+        if (wi < words.length - 1) h.appendChild(document.createTextNode(' '));
+      });
+    }
+
+    function playWithSound(base) {
+      if (audio && audio.state === 'suspended') audio.resume();
+      strike(base, true);
+    }
+
+    if (audio && audio.state === 'running') {
+      // Sound allowed at load: play it with the first strike.
+      strike(1.0, true);
+    } else {
+      strike(1.0, false);
+      var unlock = function () {
+        window.removeEventListener('pointerdown', unlock);
+        window.removeEventListener('keydown', unlock);
+        window.removeEventListener('touchstart', unlock);
+        if (audio) audio.resume().then(function () { playWithSound(0.05); }).catch(function () {});
+      };
+      window.addEventListener('pointerdown', unlock);
+      window.addEventListener('keydown', unlock);
+      window.addEventListener('touchstart', unlock);
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" role="img" aria-label="Standing queries" width="100%"><rect width="900" height="240" fill="#faf5e6"/><g transform="translate(0 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<rect x="60" y="40" width="156" height="26" rx="4" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M74 66 L68 76 L84 66" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><text x="138.0" y="57" text-anchor="middle" font-size="11" fill="#231f1a" font-family="Georgia, serif">What did you finish?</text>
+<path d="M136 94 L164 94 L167 120 L133 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M142 120 L141 168 M158 120 L159 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="150" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M134 70 Q150 52 166 70 L161 68 Q150 60 139 68 Z" fill="#231f1a" stroke="#231f1a" stroke-width="1"/>
+<text x="162" y="62" font-size="16" fill="#6e2a1a" font-family="Georgia, serif">?</text>
+<path d="M136 98 L128 128 M164 98 L172 128" stroke="#231f1a" stroke-width="2"/><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">The same question is asked of</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">everyone each week.</text></g><g transform="translate(300 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<path d="M76 94 L104 94 L107 120 L73 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M82 120 L81 168 M98 120 L99 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="90" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M77 78 Q90 54 103 78" fill="none" stroke="#231f1a" stroke-width="3"/>
+<path d="M76 98 L68 128 M104 98 L112 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M176 94 L204 94 L207 120 L173 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M176 98 L204 98 L202 128 L178 128 Z" fill="none" stroke="#231f1a" stroke-width="1" />
+<path d="M182 120 L181 168 M198 120 L199 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="190" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M180 74 Q190 64 200 74" fill="#231f1a"/>
+<path d="M176 98 L168 128 M204 98 L212 128" stroke="#231f1a" stroke-width="2"/>
+<rect x="120" y="40" width="72" height="26" rx="4" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><path d="M134 66 L128 76 L144 66" fill="#faf5e6" stroke="#231f1a" stroke-width="1.4"/><text x="156.0" y="57" text-anchor="middle" font-size="11" fill="#231f1a" font-family="Georgia, serif">Briefly.</text><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">Each person answers briefly, then</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">passes it on.</text></g><g transform="translate(600 0)"><rect x="4" y="4" width="292" height="232" fill="none" stroke="#231f1a" stroke-width="2.4"/><rect x="10" y="10" width="280" height="220" fill="none" stroke="#231f1a" stroke-width="0.7"/><path d="M14 168 L286 168" stroke="#231f1a" stroke-width="1.2"/><path d="M30 172 L120 172 M150 172 L270 172" stroke="#231f1a" stroke-width="0.6" opacity="0.5"/>
+<path d="M56 94 L84 94 L87 120 L53 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M62 120 L61 168 M78 120 L79 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="70" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M54 70 Q70 52 86 70 L81 68 Q70 60 59 68 Z" fill="#231f1a" stroke="#231f1a" stroke-width="1"/>
+<path d="M56 98 L48 128 M84 98 L92 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M136 94 L164 94 L167 120 L133 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M142 120 L141 168 M158 120 L159 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="150" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M137 78 Q150 54 163 78" fill="none" stroke="#231f1a" stroke-width="3"/>
+<path d="M136 98 L128 128 M164 98 L172 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M216 94 L244 94 L247 120 L213 120 Z" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M216 98 L244 98 L242 128 L218 128 Z" fill="none" stroke="#231f1a" stroke-width="1" />
+<path d="M222 120 L221 168 M238 120 L239 168" stroke="#231f1a" stroke-width="2"/>
+<circle cx="230" cy="76" r="10" fill="#faf5e6" stroke="#231f1a" stroke-width="1.6"/>
+<path d="M220 74 Q230 64 240 74" fill="#231f1a"/>
+<path d="M216 98 L208 128 M244 98 L252 128" stroke="#231f1a" stroke-width="2"/>
+<path d="M120 110 V132" stroke="#231f1a" stroke-width="1.6"/><path d="M127 110 V132" stroke="#231f1a" stroke-width="1.6"/><path d="M134 110 V132" stroke="#231f1a" stroke-width="1.6"/><path d="M141 110 V132" stroke="#231f1a" stroke-width="1.6"/><text x="150" y="201" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">The list grows as members propose</text><text x="150" y="214" text-anchor="middle" font-size="11.5" font-style="italic" fill="#231f1a" font-family="Georgia, serif">new questions.</text></g></svg>
