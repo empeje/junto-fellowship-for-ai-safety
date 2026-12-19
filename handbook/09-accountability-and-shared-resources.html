@@ -4,69 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Inter:wght@400..600&family=IBM+Plex+Mono:wght@500&display=swap" />
   <title>Accountability and Shared Resources · Junto Fellowship for AI Safety</title>
   <style>
-:root { --paper:#f4ecd8; --ink:#231f1a; --muted:#6a5f52; --accent:#6e2a1a; --rule:#c9b99a; --card:#faf5e6; }
-* { box-sizing: border-box; }
+:root {
+  --paper:#f7f1e3; --card:#fbf7ec; --ink:#231f1a; --night:#1c1713; --muted:#6a5f52; --accent:#6e2a1a; --ember:#d9925f;
+  --hairline:rgba(35,31,26,.14); --hairline-strong:rgba(35,31,26,.26);
+  --serif:"Newsreader", Georgia, "Times New Roman", serif; --sans:"Inter", system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", monospace; --gutter:clamp(20px, 4vw, 48px);
+}
+*, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.65; }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-main.wrap { padding-top: 48px; }
-header { padding: 20px 0 14px; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); text-align: center; }
-header .wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-header .ornament { color: var(--accent); font-size: 20px; line-height: 1; }
-header .brand { font-weight: bold; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; }
-.site-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; font-size: 15px; margin-top: 8px; }
-.site-nav a { color: var(--muted); text-decoration: none; }
-.site-nav a:hover { color: var(--accent); }
-.cover { padding: 56px 0 24px; }
-.eyebrow { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
-h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 16px; font-weight: normal; }
-h2 { font-size: 1.55rem; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; margin: 40px 0 14px; color: var(--accent); }
-h3 { font-size: 1.15rem; font-weight: bold; margin: 28px 0 10px; }
-h4 { font-size: 1rem; margin: 22px 0 8px; }
-p { margin: 0 0 16px; }
-ul, ol { margin: 0 0 16px; padding-left: 24px; }
+body { font-family: var(--sans); font-size: 1.0625rem; background: var(--paper); color: var(--ink); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(110,42,26,.18); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 var(--gutter); }
+main.wrap { padding-top: 56px; }
+header { background: var(--night); color: var(--paper); }
+header .bar { max-width: 1200px; margin: 0 auto; padding: 22px var(--gutter); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px; }
+.brand { display: inline-flex; align-items: center; gap: .55em; font-family: var(--serif); font-size: 1.15rem; font-weight: 420; color: var(--paper); text-decoration: none; }
+.brand .ornament { color: var(--ember); line-height: 1; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.site-nav a { color: rgba(244,236,216,.7); text-decoration: none; transition: color .25s; }
+.site-nav a:hover { color: var(--paper); }
+.cover { padding: 32px 0 24px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.eyebrow::before { content: "\2767"; font-family: var(--serif); letter-spacing: 0; margin-right: .6em; }
+h1, h2, h3, h4 { font-family: var(--serif); letter-spacing: -.015em; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 300; line-height: 1.06; margin: 0 0 24px; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 360; margin: 56px 0 16px; padding-top: 20px; border-top: 1px solid var(--hairline-strong); }
+h3 { font-size: 1.3rem; font-weight: 420; margin: 32px 0 10px; }
+h4 { font-size: 1.1rem; font-weight: 450; margin: 24px 0 8px; }
+p { margin: 0 0 18px; }
+ul, ol { margin: 0 0 18px; padding-left: 24px; }
 li { margin-bottom: 6px; }
-blockquote { margin: 16px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
-a { color: var(--accent); }
-code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; background: var(--card); border: 1px solid var(--rule); padding: 1px 5px; border-radius: 3px; }
-pre { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 16px; overflow-x: auto; }
+li::marker { color: var(--accent); }
+blockquote { margin: 24px 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--accent); font-family: var(--serif); font-size: 1.15rem; color: var(--muted); font-style: italic; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--card); border: 1px solid var(--hairline); padding: 1px 5px; border-radius: 3px; }
+pre { background: var(--card); border: 1px solid var(--hairline); padding: 14px 16px; overflow-x: auto; }
 pre code { background: none; border: 0; padding: 0; }
-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-th { color: var(--accent); font-weight: bold; }
-hr { border: 0; border-top: 1px solid var(--rule); margin: 32px 0; }
-.toc ol { columns: 1; }
-.toc li { margin-bottom: 8px; }
-.status { font-size: 14px; color: var(--muted); border: 1px dashed var(--rule); padding: 10px 14px; border-radius: 4px; background: var(--card); }
-.pager { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 0; padding: 24px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+table { display: block; overflow-x: auto; max-width: 100%; width: 100%; border-collapse: collapse; margin: 24px 0; font-size: .95rem; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+th { font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); border-bottom-color: var(--hairline-strong); }
+hr { border: 0; border-top: 1px solid var(--hairline); margin: 40px 0; }
+.toc h2 { font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.toc ol { list-style: none; padding: 0; counter-reset: ch; border-top: 1px solid var(--hairline-strong); }
+.toc li { counter-increment: ch; margin: 0; border-bottom: 1px solid var(--hairline); }
+.toc li a { display: flex; gap: 20px; align-items: baseline; padding: 16px 0; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); text-decoration: none; transition: color .25s; }
+.toc li a::before { content: counter(ch, decimal-leading-zero); font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--accent); min-width: 2em; }
+.toc li a:hover { color: var(--accent); }
+.status { font-size: .9rem; color: var(--muted); border-left: 2px solid var(--ember); padding: 4px 0 4px 16px; }
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin: 56px 0 0; padding: 24px 0; border-top: 1px solid var(--hairline-strong); font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 .pager a { text-decoration: none; }
-.comments { padding-top: 32px; }
-.comments .note { font-size: 14px; color: var(--muted); }
-.comic { margin: 0 0 32px; }
-.improve { margin: 40px 0 0; padding: 16px 18px; border: 1px dashed var(--rule); border-radius: 4px; background: var(--card); font-size: 15px; color: var(--muted); }
-.improve a { font-weight: bold; }
-.comic img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper); }
-footer { padding: 32px 0 56px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
-@media (max-width: 600px) { header nav { font-size: 14px; } .pager { flex-direction: column; gap: 10px; } }
-table { display: block; overflow-x: auto; max-width: 100%; }
-.pager { flex-wrap: wrap; }
+.comments { padding-top: 40px; }
+.comments h2 { border-top: 0; padding-top: 0; margin-top: 0; }
+.comments .note { font-size: .85rem; color: var(--muted); }
+.comic { margin: 0 0 40px; }
+.comic img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); background: var(--paper); }
+.improve { margin: 48px 0 0; padding: 18px 20px; background: var(--card); border: 1px solid var(--hairline); font-size: .92rem; color: var(--muted); }
+.improve p { margin: 0; }
+.improve a { font-weight: 600; }
+footer { margin-top: 56px; background: var(--night); color: rgba(244,236,216,.65); font-size: .85rem; padding: 40px 0 56px; }
+footer code { background: rgba(244,236,216,.08); border-color: rgba(244,236,216,.16); color: var(--paper); }
+@media (max-width: 600px) { .pager { flex-direction: column; gap: 10px; } }
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <span class="ornament" aria-hidden="true">&#10086;</span>
-    <a class="brand" href="../">Junto Fellowship for AI Safety</a>
-      <nav class="site-nav" aria-label="Site">
-        <a href="../#about">About</a>
-        <a href="../#how">How it works</a>
-        <a href="../#format">Format</a>
-        <a href="../handbook/">Handbook</a>
-        <a href="../handbook/10-offer-and-ask.html">Offer and Ask</a>
-        <a href="../#interest">Apply</a>
-      </nav>
+  <div class="bar">
+    <a class="brand" href="../"><span class="ornament" aria-hidden="true">&#10086;</span>Junto Fellowship for AI Safety</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../#about">About</a>
+      <a href="../#how">How it works</a>
+      <a href="../#format">Format</a>
+      <a href="../handbook/">Handbook</a>
+      <a href="../handbook/10-offer-and-ask.html">Offer and Ask</a>
+      <a href="../#interest">Apply</a>
+    </nav>
   </div>
 </header>
 <main class="wrap">
